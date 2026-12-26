@@ -6,7 +6,7 @@
 type WikiLabel = string;
 ```
 
-Defined in: [lib/meta/row.ts:14](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/meta/row.ts#L14)
+Defined in: [src/meta/row.ts:14](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/meta/row.ts#L14)
 
 A META.md label: whatever an editor wrote, opaque here. Only
 unlisted and unpublished mean anything downstream; every other

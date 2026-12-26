@@ -2,7 +2,7 @@
 
 # Class: Wiki
 
-Defined in: [lib/index.ts:36](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/index.ts#L36)
+Defined in: [src/index.ts:36](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/index.ts#L36)
 
 A GitHub Wiki repository: its pages, history and metadata, with the Markdown
 export as one capability. Reading a page reads that page; the export and
@@ -18,7 +18,7 @@ the metadata sync are the operations that resolve the whole wiki.
 get head(): string;
 ```
 
-Defined in: [lib/index.ts:98](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/index.ts#L98)
+Defined in: [src/index.ts:98](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/index.ts#L98)
 
 The wiki's HEAD commit id.
 
@@ -34,7 +34,7 @@ The wiki's HEAD commit id.
 getMetaRow(slug): WikiMetaRow | undefined;
 ```
 
-Defined in: [lib/index.ts:147](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/index.ts#L147)
+Defined in: [src/index.ts:147](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/index.ts#L147)
 
 One page's META row, synced with the history -- the row the export
 writes its front matter from. None when no metadata file is used.
@@ -57,7 +57,7 @@ writes its front matter from. None when no metadata file is used.
 getMetaRows(): Map<string, WikiMetaRow>;
 ```
 
-Defined in: [lib/index.ts:139](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/index.ts#L139)
+Defined in: [src/index.ts:139](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/index.ts#L139)
 
 The META rows as the file holds them (empty with no file or ignoreMeta).
 
@@ -73,7 +73,7 @@ The META rows as the file holds them (empty with no file or ignoreMeta).
 getPage(slug): WikiPage | undefined;
 ```
 
-Defined in: [lib/index.ts:108](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/index.ts#L108)
+Defined in: [src/index.ts:108](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/index.ts#L108)
 
 The page with this slug, if the wiki has it.
 
@@ -95,7 +95,7 @@ The page with this slug, if the wiki has it.
 getPages(): WikiPage[];
 ```
 
-Defined in: [lib/index.ts:126](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/index.ts#L126)
+Defined in: [src/index.ts:126](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/index.ts#L126)
 
 The wiki's pages: the generated originals, and the special pages.
 
@@ -111,7 +111,7 @@ The wiki's pages: the generated originals, and the special pages.
 getText(name): string;
 ```
 
-Defined in: [lib/index.ts:103](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/index.ts#L103)
+Defined in: [src/index.ts:103](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/index.ts#L103)
 
 A page's raw text, by file name in the wiki root.
 
@@ -133,7 +133,7 @@ A page's raw text, by file name in the wiki root.
 syncMeta(): Map<string, WikiMetaRow>;
 ```
 
-Defined in: [lib/index.ts:152](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/index.ts#L152)
+Defined in: [src/index.ts:152](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/index.ts#L152)
 
 META.md synchronized with the history as it stands now.
 
@@ -149,7 +149,7 @@ META.md synchronized with the history as it stands now.
 toMarkdown(): Map<string, WikiOutputContent>;
 ```
 
-Defined in: [lib/index.ts:166](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/index.ts#L166)
+Defined in: [src/index.ts:166](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/index.ts#L166)
 
 The Markdown export of every page, by path. Pure: nothing is written.
 The metadata is re-synced first, so the export never reads rows a
@@ -167,7 +167,7 @@ page read earlier left stale.
 writeMeta(): void;
 ```
 
-Defined in: [lib/index.ts:157](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/index.ts#L157)
+Defined in: [src/index.ts:157](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/index.ts#L157)
 
 Writes the synced rows back to the metadata file, atomically.
 
@@ -183,7 +183,7 @@ Writes the synced rows back to the metadata file, atomically.
 static open(wikiDirectory, options?): Promise<Wiki>;
 ```
 
-Defined in: [lib/index.ts:89](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/index.ts#L89)
+Defined in: [src/index.ts:89](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/index.ts#L89)
 
 Opens a wiki repository. The site language is normalized once, here:
 an unusable value becomes "und" for every later use.

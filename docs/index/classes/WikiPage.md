@@ -2,7 +2,7 @@
 
 # Class: WikiPage
 
-Defined in: [lib/page.ts:31](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/page.ts#L31)
+Defined in: [src/page.ts:31](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/page.ts#L31)
 
 One page: its slug, file name, language, and what it holds.
 
@@ -10,9 +10,9 @@ One page: its slug, file name, language, and what it holds.
 
 | Property                         | Modifier   | Type               | Defined in                                                                                |
 | -------------------------------- | ---------- | ------------------ | ----------------------------------------------------------------------------------------- |
-| <a id="language"></a> `language` | `readonly` | `string` \| `null` | [lib/page.ts:34](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/page.ts#L34) |
-| <a id="name"></a> `name`         | `readonly` | `string`           | [lib/page.ts:33](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/page.ts#L33) |
-| <a id="slug"></a> `slug`         | `readonly` | `string`           | [lib/page.ts:32](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/page.ts#L32) |
+| <a id="language"></a> `language` | `readonly` | `string` \| `null` | [src/page.ts:34](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/page.ts#L34) |
+| <a id="name"></a> `name`         | `readonly` | `string`           | [src/page.ts:33](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/page.ts#L33) |
+| <a id="slug"></a> `slug`         | `readonly` | `string`           | [src/page.ts:32](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/page.ts#L32) |
 
 ## Methods
 
@@ -22,7 +22,7 @@ One page: its slug, file name, language, and what it holds.
 getSource(): string;
 ```
 
-Defined in: [lib/page.ts:51](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/page.ts#L51)
+Defined in: [src/page.ts:51](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/page.ts#L51)
 
 The raw GitHub Wiki Markdown, as the wiki holds it.
 
@@ -38,7 +38,7 @@ The raw GitHub Wiki Markdown, as the wiki holds it.
 isSpecial(): boolean;
 ```
 
-Defined in: [lib/page.ts:46](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/page.ts#L46)
+Defined in: [src/page.ts:46](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/page.ts#L46)
 
 Whether this page is treated as a special page.
 
@@ -54,7 +54,7 @@ Whether this page is treated as a special page.
 toMarkdown(): string;
 ```
 
-Defined in: [lib/page.ts:56](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/page.ts#L56)
+Defined in: [src/page.ts:56](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/page.ts#L56)
 
 The GFM body, internal links routed for the page's language.
 
@@ -70,7 +70,7 @@ The GFM body, internal links routed for the page's language.
 toYamlMarkdown(): string;
 ```
 
-Defined in: [lib/page.ts:65](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/page.ts#L65)
+Defined in: [src/page.ts:65](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/page.ts#L65)
 
 The YAML front matter and the GFM body. Unlike toMarkdown, this reads the
 git history for the dates, and refuses a page that is not committed.

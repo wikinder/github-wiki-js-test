@@ -18,6 +18,6 @@ const articleSchema: ZodObject<{
 }, $strict>;
 ```
 
-Defined in: [lib/schema.ts:43](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/schema.ts#L43)
+Defined in: [src/schema.ts:43](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/schema.ts#L43)
 
 The front matter of one article.

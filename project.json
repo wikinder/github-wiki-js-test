@@ -66,13 +66,13 @@
     "format": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "oxfmt --ignore-path .oxfmtignore --write \"{lib,bin,test,lint}/**/*.ts\" \"*.config.ts\" oxlint.json nx.json knip.json package.json project.json tsconfig.json .pnpmfile.mjs pnpm-workspace.yaml"
+        "command": "oxfmt --ignore-path .oxfmtignore --write \"{src,bin,test,lint}/**/*.ts\" \"*.config.ts\" oxlint.json nx.json knip.json package.json project.json tsconfig.json .pnpmfile.mjs pnpm-workspace.yaml"
       }
     },
     "check-format": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "oxfmt --ignore-path .oxfmtignore --check \"{lib,bin,test,lint}/**/*.ts\" \"*.config.ts\" oxlint.json nx.json knip.json package.json project.json tsconfig.json .pnpmfile.mjs pnpm-workspace.yaml"
+        "command": "oxfmt --ignore-path .oxfmtignore --check \"{src,bin,test,lint}/**/*.ts\" \"*.config.ts\" oxlint.json nx.json knip.json package.json project.json tsconfig.json .pnpmfile.mjs pnpm-workspace.yaml"
       }
     },
     "check-exports": {

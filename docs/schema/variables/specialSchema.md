@@ -12,6 +12,6 @@ const specialSchema: ZodObject<{
 }, $strict>;
 ```
 
-Defined in: [lib/schema.ts:78](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/schema.ts#L78)
+Defined in: [src/schema.ts:78](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/schema.ts#L78)
 
 The front matter of one special page.

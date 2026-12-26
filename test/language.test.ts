@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import { toLanguageDirectory } from "../lib/language.ts";
+import { toLanguageDirectory } from "../src/language.ts";
 
 test("a language becomes a directory name only in the allowed format", () => {
   // Editors' own codes are admitted: the format is the allowlist, not BCP 47.

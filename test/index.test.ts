@@ -8,7 +8,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { test } from "vitest";
-import { writeMarkdownTree } from "../lib/write.ts";
+import { writeMarkdownTree } from "../src/write.ts";
 import {
   buildOutputs as build,
   commitAll as commit,

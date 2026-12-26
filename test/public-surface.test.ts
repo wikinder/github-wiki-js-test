@@ -3,9 +3,9 @@
 
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import * as root from "../lib/index.ts";
-import * as format from "../lib/format.ts";
-import * as schema from "../lib/schema.ts";
+import * as root from "../src/index.ts";
+import * as format from "../src/format.ts";
+import * as schema from "../src/schema.ts";
 import { commitAll, makeScratch, openWiki, removeScratch, writeFile } from "./wiki-fixture.ts";
 
 test("the root entry exports the Wiki, its page and its error", () => {

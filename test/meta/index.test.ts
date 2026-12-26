@@ -6,10 +6,10 @@ import {
   splitCells,
   renderTableLine,
   type WikiMetaRow,
-} from "../../lib/meta/row.ts";
-import { loadMeta } from "../../lib/meta/table.ts";
-import { resolveRedirectRows } from "../../lib/meta/redirects.ts";
-import { getSortDate, getWrittenLanguage } from "../../lib/meta/write.ts";
+} from "../../src/meta/row.ts";
+import { loadMeta } from "../../src/meta/table.ts";
+import { resolveRedirectRows } from "../../src/meta/redirects.ts";
+import { getSortDate, getWrittenLanguage } from "../../src/meta/write.ts";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";

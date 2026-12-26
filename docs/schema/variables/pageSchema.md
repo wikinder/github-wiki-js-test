@@ -31,6 +31,6 @@ const pageSchema: ZodDiscriminatedUnion<[ZodObject<{
 }, $strict>], "type">;
 ```
 
-Defined in: [lib/schema.ts:92](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/schema.ts#L92)
+Defined in: [src/schema.ts:92](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/schema.ts#L92)
 
 The front matter of one content file, by page type.

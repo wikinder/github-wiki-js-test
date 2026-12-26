@@ -37,7 +37,7 @@ function parsePageData(
     };
 ```
 
-Defined in: [lib/schema.ts:110](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/schema.ts#L110)
+Defined in: [src/schema.ts:110](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/schema.ts#L110)
 
 Validates one content file's front matter.
 

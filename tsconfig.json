@@ -19,6 +19,6 @@
     "forceConsistentCasingInFileNames": true,
     "tsBuildInfoFile": ".cache/tsconfig.github-wiki.tsbuildinfo"
   },
-  "include": ["lib", "bin", "test", "*.config.ts"],
+  "include": ["src", "bin", "test", "*.config.ts"],
   "exclude": ["node_modules"]
 }

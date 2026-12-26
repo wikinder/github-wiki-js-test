@@ -6,6 +6,6 @@
 const SPECIAL_PAGES: readonly ["Home", "_Header", "_Footer", "_Sidebar"];
 ```
 
-Defined in: [lib/special.ts:10](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/special.ts#L10)
+Defined in: [src/special.ts:10](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/special.ts#L10)
 
 The special page names, as GitHub Wiki spells them.

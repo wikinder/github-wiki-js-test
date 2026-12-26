@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import { render } from "../../lib/markdown/index.ts";
+import { render } from "../../src/markdown/index.ts";
 
 test("inline dollar math is kept as written", () => {
   assert.equal(render("Inline $x^2$ math."), "Inline $x^2$ math.");

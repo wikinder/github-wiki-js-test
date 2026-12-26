@@ -6,7 +6,7 @@
 function getTitle(slug): string;
 ```
 
-Defined in: [lib/slugs.ts:23](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/slugs.ts#L23)
+Defined in: [src/slugs.ts:23](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/slugs.ts#L23)
 
 A slug's title: hyphens read as spaces, lossy by design.
 

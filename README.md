@@ -15,7 +15,7 @@ The site that renders the exported Markdown is a separate project (`wikinder-sit
   - `site.json` — Site metadata; the CLI reads its language keys
 - `bin/github-wiki-to-md.ts` — The conversion CLI
 - `docs/` — Generated API documentation (Markdown)
-- `lib/` — The module's source
+- `src/` — The module's source
   - `index.ts` — The `Wiki` class (the public API): opening, page readers, the Markdown export, META.md
   - `page.ts` / `page-reading.ts` — The `WikiPage` class, and the pages it reads
   - `build.ts` / `build-host.ts` / `routes.ts` / `outputs.ts` / `front-matter.ts` / `output-host.ts` / `redirects.ts` / `write.ts` / `errors.ts` / `options.ts` / `special.ts` — The export's parts

@@ -5,9 +5,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "vitest";
-import { parsePageData } from "../lib/schema.ts";
-import { getLanguageRoutes } from "../lib/routes.ts";
-import type { WikiMetaRow } from "../lib/meta/row.ts";
+import { parsePageData } from "../src/schema.ts";
+import { getLanguageRoutes } from "../src/routes.ts";
+import type { WikiMetaRow } from "../src/meta/row.ts";
 import {
   buildOutputs,
   commitAll,

@@ -15,10 +15,10 @@
     { "name": "eslint-js", "specifier": "oxlint-plugin-eslint" },
     "./lint/comment-rules.ts"
   ],
-  // The module's sources stay small enough to read: lib/ has a hard cap.
+  // The module's sources stay small enough to read: src/ has a hard cap.
   "overrides": [
     {
-      "files": ["lib/**/*.ts"],
+      "files": ["src/**/*.ts"],
       "rules": {
         // Named functions are declarations; arrows are for callbacks.
         "func-style": ["error", "declaration"],
@@ -72,7 +72,7 @@
     {
       // A comment block with no code after it is a leftover, in every
       // TypeScript tree: the module and the lint tooling itself.
-      "files": ["lib/**/*.ts", "bin/**/*.ts", "test/**/*.ts", "lint/**/*.ts", "*.config.ts"],
+      "files": ["src/**/*.ts", "bin/**/*.ts", "test/**/*.ts", "lint/**/*.ts", "*.config.ts"],
       "rules": {
         "comment-rules/no-detached-comment": "error"
       }

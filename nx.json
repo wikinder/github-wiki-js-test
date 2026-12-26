@@ -15,7 +15,7 @@
       "{workspaceRoot}/lint/**/*"
     ],
     "moduleTs": [
-      "{projectRoot}/lib/**/*",
+      "{projectRoot}/src/**/*",
       "{projectRoot}/bin/**/*",
       "{projectRoot}/test/**/*.ts",
       "{projectRoot}/*.config.ts",
@@ -26,7 +26,7 @@
       "sharedGlobals"
     ],
     "moduleDocs": [
-      "{projectRoot}/lib/**/*",
+      "{projectRoot}/src/**/*",
       "{projectRoot}/docs/**/*",
       "{projectRoot}/typedoc.config.ts",
       "{projectRoot}/tsconfig.json",

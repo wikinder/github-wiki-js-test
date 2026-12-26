@@ -4,10 +4,10 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
 import fc from "fast-check";
-import { getSlug, getTitle, isSafeSlug } from "../lib/slugs.ts";
-import { toLanguageDirectory } from "../lib/language.ts";
-import { escapeUrlPath, formatLinkDestination } from "../lib/markdown/names.ts";
-import { renderTableLine, splitCells } from "../lib/meta/row.ts";
+import { getSlug, getTitle, isSafeSlug } from "../src/slugs.ts";
+import { toLanguageDirectory } from "../src/language.ts";
+import { escapeUrlPath, formatLinkDestination } from "../src/markdown/names.ts";
+import { renderTableLine, splitCells } from "../src/meta/row.ts";
 
 const slugLike = fc.stringMatching(/^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/u);
 

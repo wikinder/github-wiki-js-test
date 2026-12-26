@@ -6,7 +6,7 @@
 function isSafeSlug(slug): boolean;
 ```
 
-Defined in: [lib/slugs.ts:32](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/slugs.ts#L32)
+Defined in: [src/slugs.ts:32](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/slugs.ts#L32)
 
 Whether a slug is usable as one path segment.
 

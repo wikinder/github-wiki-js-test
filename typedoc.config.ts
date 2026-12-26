@@ -30,9 +30,9 @@ export default {
   gitRevision: "main",
   // A worktree's .git is a file, which TypeDoc's repository discovery
   // does not recognize. Assuming the repository makes generation
-  // identical in every checkout; the template carries the lib prefix.
+  // identical in every checkout; the template carries the src prefix.
   sourceLinkTemplate:
-    "https://github.com/yuuki7/github-wiki-js-test/blob/{gitRevision}/lib/{path}#L{line}",
+    "https://github.com/yuuki7/github-wiki-js-test/blob/{gitRevision}/src/{path}#L{line}",
   disableGit: true,
   cleanOutputDir: true,
   plugin: ["typedoc-plugin-markdown"],

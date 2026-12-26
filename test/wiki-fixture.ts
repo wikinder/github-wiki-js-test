@@ -6,8 +6,8 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { Wiki } from "../lib/index.ts";
-import { writeMarkdownTree } from "../lib/write.ts";
+import { Wiki } from "../src/index.ts";
+import { writeMarkdownTree } from "../src/write.ts";
 
 export interface Scratch {
   dir: string;

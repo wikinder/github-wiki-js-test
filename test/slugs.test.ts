@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import { isSafeSlug, getSlug, getTitle } from "../lib/slugs.ts";
+import { isSafeSlug, getSlug, getTitle } from "../src/slugs.ts";
 
 test("a title's spaces become hyphens, and only those", () => {
   assert.equal(getSlug("Hello world"), "Hello-world");

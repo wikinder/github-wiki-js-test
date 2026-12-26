@@ -2,7 +2,7 @@
   "workspaces": {
     ".": {
       "entry": ["bin/*.ts", "test/**/*.ts", "lint/*.test.ts"],
-      "project": ["lib/**/*.ts", "bin/**/*.ts", "test/**/*.ts", "lint/**/*.ts", "*.config.ts"],
+      "project": ["src/**/*.ts", "bin/**/*.ts", "test/**/*.ts", "lint/**/*.ts", "*.config.ts"],
       "stryker": {
         "config": ["stryker.config.ts"]
       }

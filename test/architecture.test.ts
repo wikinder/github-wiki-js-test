@@ -29,7 +29,7 @@ const read = (file: string): string => fs.readFileSync(file, "utf8");
 const moduleDir = repoRoot;
 
 // The shipped sources; tests are not a layer.
-const sourceDirs = [path.join(moduleDir, "lib"), path.join(moduleDir, "bin")];
+const sourceDirs = [path.join(moduleDir, "src"), path.join(moduleDir, "bin")];
 const allSourceFiles = sourceDirs.flatMap(collectTsFiles);
 const sourceFileSet = new Set(allSourceFiles);
 
@@ -41,9 +41,9 @@ interface ImportEdge {
 
 // The module's package entries, as its package.json spells them.
 const packageEntries = new Map([
-  ["@wikinder/github-wiki", path.join(moduleDir, "lib", "index.ts")],
-  ["@wikinder/github-wiki/format", path.join(moduleDir, "lib", "format.ts")],
-  ["@wikinder/github-wiki/schema", path.join(moduleDir, "lib", "schema.ts")],
+  ["@wikinder/github-wiki", path.join(moduleDir, "src", "index.ts")],
+  ["@wikinder/github-wiki/format", path.join(moduleDir, "src", "format.ts")],
+  ["@wikinder/github-wiki/schema", path.join(moduleDir, "src", "schema.ts")],
 ]);
 
 const resolveSpecifier = (from: string, specifier: string): string | null => {

@@ -6,7 +6,7 @@
 function isSpecial(slug): slug is "Home" | "_Header" | "_Footer" | "_Sidebar";
 ```
 
-Defined in: [lib/special.ts:20](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/special.ts#L20)
+Defined in: [src/special.ts:20](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/special.ts#L20)
 
 Whether a slug names one of the platform's special pages.
 
