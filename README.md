@@ -91,8 +91,7 @@ GitHub Wiki originally ran on Gollum, a Ruby wiki system developed by GitHub. Th
 
 ```mermaid
 graph TD
-    A["Wikinder GitHub Wiki"] -->|"Wiki class"| B["Pages, history, metadata"]
-    B -->|"export"| C["GFM with YAML front matter"]
+    A["GitHub Wiki Markdown files"] -->|"@wikinder/github-wiki module"| B["GFM with YAML front matter"]
 ```
 
 We only support Markdown articles.
