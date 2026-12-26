@@ -12,7 +12,6 @@ The site that renders the exported Markdown is a separate project (`wikinder-sit
 - `.bundle/config` — Ruby Bundler config for project-local gem installation
 - `data/`
   - `md/` — GFM converted from the wiki by the CLI
-  - `md-translations/` — Translated GFM by agents (read by the site, never by this module)
   - `site.json` — Site metadata; the CLI reads its language keys
 - `github-wiki-to-md/` — The `@wikinder/github-wiki` package
   - `README.md` — The module's directory guide

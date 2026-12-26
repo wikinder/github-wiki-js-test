@@ -14,8 +14,6 @@ Gotchas:
 - TypeScript tests live in `github-wiki-to-md/test/` (the module, and the Ruby oracle under `test/ruby/`) and `lint/` (the lint rule), and run on Vitest. The TypeScript side's tasks are Nx targets in `project.json`; keep them in sync.
 - Tests run against fixtures the tests themselves construct, and the unit tests must pass in a fresh worktree with no build behind them. Never make a test depend on the generated `data/md/`, on a construct's presence in the test wiki, or on a third-party service being reachable: build the fixture, or serve the pinned package locally, instead.
 
-The translations under `data/md-translations/` belong to the site project; this module and its CLI never read them.
-
 The test design criteria are in the README (Development — Test design).
 
 ## How to judge behaviour
