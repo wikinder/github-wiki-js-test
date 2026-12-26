@@ -1,11 +1,11 @@
 # github-wiki-js-test
 
-[WIP] The `@wikinder/github-wiki` module: a private NPM module that handles the Wikinder GitHub Wiki and exports it as GFM with YAML front matter.
+[WIP] `@wikinder/github-wiki`: a private NPM module whose `Wiki` class represents the Wikinder GitHub Wiki.
 
 > [!NOTE]
 > This repository is a **throwaway prototype**; the production project begins in April 2027. We change direction or redesign from scratch at any time based on rational thinking grounded in new discoveries or experiments. The module is private (`"private": true`) and is not published.
 
-The site that renders the exported Markdown is a separate project (`wikinder-site-test`); this repository contains no HTML rendering.
+The site that renders the wiki is a separate project (`wikinder-site-test`); this repository contains no HTML rendering.
 
 ## Directory structure
 
@@ -85,22 +85,23 @@ Node.js v26 and Ruby v4 are required; the requirements are recorded in the `Gemf
 
 ## Overview
 
-This project converts the Wikinder GitHub Wiki to GFM with YAML front matter. It can work with any GitHub Wiki, although we do not offer support for external use. Rendering that Markdown as a static HTML site is the separate site project's job.
+This project is a class representing the Wikinder GitHub Wiki: it opens the wiki repository, reads its pages and history, and holds its metadata. One of its operations exports the wiki as GFM with YAML front matter. It can work with any GitHub Wiki, although we do not offer support for external use. Rendering the wiki as a static HTML site is the separate site project's job.
 
 GitHub Wiki originally ran on Gollum, a Ruby wiki system developed by GitHub. The two have since diverged; GitHub Wiki's current backend is proprietary, while Gollum continues as a compatible implementation. Gollum's newer features (such as `__TOC__` and subdirectories) are not reflected in GitHub Wiki.
 
 ```mermaid
 graph TD
-    A["GitHub Wiki Markdown files"] -->|"@wikinder/github-wiki module"| B["GFM with YAML front matter"]
+    A["Wikinder GitHub Wiki"] -->|"Wiki class"| B["Pages, history, metadata"]
+    B -->|"export"| C["GFM with YAML front matter"]
 ```
 
 We only support Markdown articles.
 
-We convert GitHub Wiki Markdown (including the internal link syntax `[[...]]`) to GFM with YAML front matter. This makes the wiki articles more interchangeable, and keeps the corpus complete and intelligible without GitHub, GitHub Wiki or Gollum.
+The export converts GitHub Wiki Markdown (including the internal link syntax `[[...]]`) to GFM with YAML front matter. This makes the wiki articles more interchangeable, and keeps the corpus complete and intelligible without GitHub, GitHub Wiki or Gollum.
 
 The defaults are opt-in: no metadata file, no site language and no language detector is a complete export, with languageless articles at the root and no `language` in their front matter. Labels live in the metadata table: editors attach whatever word they like, and only `unlisted` and `unpublished` mean anything to the site; no label value is an error, so without a metadata file neither can take effect. A page's author is its creator — the oldest commit's author — with or without the table.
 
-The Ruby `gollum-lib` module offers no readable API for Markdown-to-Markdown conversion. That conversion is done by our own Gollum-compatible TS module, `@wikinder/github-wiki`.
+The Ruby `gollum-lib` module offers no readable API for Markdown-to-Markdown conversion. That conversion is done by our own Gollum-compatible TS class, `@wikinder/github-wiki`.
 
 ## Development
 

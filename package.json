@@ -2,7 +2,7 @@
   "name": "@wikinder/github-wiki",
   "version": "0.0.0",
   "private": true,
-  "description": "The @wikinder/github-wiki module: a GitHub Wiki repository to Markdown with front matter.",
+  "description": "A TypeScript class representing the Wikinder GitHub Wiki.",
   "bin": {
     "github-wiki-to-md": "./bin/github-wiki-to-md.ts"
   },
