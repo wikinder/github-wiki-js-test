@@ -1,15 +1,78 @@
 {
   "$schema": "./node_modules/nx/schemas/project-schema.json",
-  "name": "workspace",
+  "name": "github-wiki-js-test",
   "targets": {
-    // Workspace-level tasks: dependencies, the unused-code check that
-    // spans every project, and the checks over the workspace tooling
-    // itself (the lint rule and the root configuration files).
+    // The one project: the private @wikinder/github-wiki package at the
+    // repository root, plus the workspace tooling (the lint rule and the
+    // root configuration files) checked alongside it.
     "setup": {
       "executor": "nx:run-commands",
       "options": {
         "parallel": false,
         "commands": ["pnpm install", "bundle check || bundle install"]
+      }
+    },
+    "convert": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node bin/github-wiki-to-md.ts"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "parallel": false,
+        "commands": ["pnpm run test", "vitest run --config lint/vitest.config.ts"]
+      }
+    },
+    "test-changed": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm run test:changed"
+      }
+    },
+    "test-coverage": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm run test:coverage"
+      }
+    },
+    "test-ruby": {
+      "dependsOn": ["convert"],
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm run test:ruby"
+      }
+    },
+    "test-mutation": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm run mutate"
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "parallel": false,
+        "commands": ["tsc -p tsconfig.json --noEmit", "tsc -p lint/tsconfig.json --noEmit"]
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "oxlint -c oxlint.json lib bin test lint *.config.ts .pnpmfile.mjs"
+      }
+    },
+    "format": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "oxfmt --ignore-path .oxfmtignore --write \"{lib,bin,test,lint}/**/*.ts\" \"*.config.ts\" oxlint.json nx.json knip.json package.json project.json tsconfig.json .pnpmfile.mjs pnpm-workspace.yaml"
+      }
+    },
+    "check-format": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "oxfmt --ignore-path .oxfmtignore --check \"{lib,bin,test,lint}/**/*.ts\" \"*.config.ts\" oxlint.json nx.json knip.json package.json project.json tsconfig.json .pnpmfile.mjs pnpm-workspace.yaml"
       }
     },
     "check-exports": {
@@ -18,38 +81,20 @@
         "command": "knip"
       }
     },
-    "typecheck": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "tsc -p lint/tsconfig.json --noEmit"
-      }
-    },
-    "lint": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "oxlint -c oxlint.json lint .pnpmfile.mjs"
-      }
-    },
-    "format": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "oxfmt --ignore-path .oxfmtignore --write \"lint/**/*.{ts,json}\" oxlint.json nx.json knip.json package.json project.json .pnpmfile.mjs pnpm-workspace.yaml"
-      }
-    },
-    "check-format": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "oxfmt --ignore-path .oxfmtignore --check \"lint/**/*.{ts,json}\" oxlint.json nx.json knip.json package.json project.json .pnpmfile.mjs pnpm-workspace.yaml"
-      }
-    },
-    "test": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "vitest run lint/"
-      }
-    },
     "check": {
-      "dependsOn": ["typecheck", "lint", "check-format", "test"]
+      "dependsOn": ["typecheck", "lint", "check-format"]
+    },
+    "docs": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "pnpm exec typedoc --options typedoc.config.ts"
+      }
+    },
+    "check-docs": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tmp=$(mktemp -d) && pnpm exec typedoc --options typedoc.config.ts --out \"$tmp/docs\" >/dev/null && diff -rq docs \"$tmp/docs\"; status=$?; rm -rf \"$tmp\"; exit $status"
+      }
     }
   }
 }

@@ -4,14 +4,14 @@
 
 See `README.md` (Usage) for the commands themselves; this section only adds what the README does not say.
 
-- `pnpm exec nx convert github-wiki-to-md` has the side effects listed in the README (META.md synchronization, `data/md/` regeneration, `.cache/head`); inspect them afterwards.
+- `pnpm exec nx convert github-wiki-js-test` has the side effects listed in the README (META.md synchronization, `data/md/` regeneration, `.cache/head`); inspect them afterwards.
 
-Verification runs where the change was made: whoever produces a change runs the checks and tests (`pnpm exec nx check github-wiki-to-md` and `pnpm exec nx test github-wiki-to-md`, plus `pnpm exec nx test-ruby github-wiki-to-md` when the oracle is involved) in their own environment and reports what ran and the counts.
+Verification runs where the change was made: whoever produces a change runs the checks and tests (`pnpm exec nx check github-wiki-js-test` and `pnpm exec nx test github-wiki-js-test`, plus `pnpm exec nx test-ruby github-wiki-js-test` when the oracle is involved) in their own environment and reports what ran and the counts.
 
 Gotchas:
 
-- The one TypeScript project is `github-wiki-to-md/` (the private `@wikinder/github-wiki` module itself, sources in `lib/` and the CLI in `bin/github-wiki-to-md.ts`). The site that renders the exported Markdown is a separate repository; nothing here renders HTML. The workspace tooling (the local Oxlint rule in `lint/` and the root configuration files) is the `workspace` project's targets. Type checking uses each project's `tsconfig.json`. Preserve their strictness, including `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`; do not weaken compiler options to silence errors.
-- TypeScript tests live in `github-wiki-to-md/test/` (the module, and the Ruby oracle under `test/ruby/`) and `lint/` (the lint rule), and run on Vitest. The TypeScript side's tasks are Nx targets in `project.json`; keep them in sync.
+- The one TypeScript project is the repository root itself: the private `@wikinder/github-wiki` package, sources in `lib/` and the CLI in `bin/github-wiki-to-md.ts`. The site that renders the exported Markdown is a separate repository; nothing here renders HTML. The lint rule in `lint/` and the root configuration files are checked by the same project's targets. Type checking uses `tsconfig.json` (and `lint/tsconfig.json` for the rule). Preserve their strictness, including `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`; do not weaken compiler options to silence errors.
+- TypeScript tests live in `test/` (the module, and the Ruby oracle under `test/ruby/`) and `lint/` (the lint rule), and run on Vitest. The TypeScript side's tasks are Nx targets in `project.json`; keep them in sync.
 - Tests run against fixtures the tests themselves construct, and the unit tests must pass in a fresh worktree with no build behind them. Never make a test depend on the generated `data/md/`, on a construct's presence in the test wiki, or on a third-party service being reachable: build the fixture, or serve the pinned package locally, instead.
 
 The test design criteria are in the README (Development — Test design).
@@ -26,7 +26,7 @@ In order of precedence:
 
 - Verification is primarily local: reading source code such as gollum-lib and gollum-rugged_adapter and running commands. Verification against the live GitHub Wiki is done by yuuki, not by agents. A search-engine summary is not evidence.
 - Wiki editors are an uncontrolled general public, so all realistic and reasonable syntax must basically be supported.
-- The test wiki (`github-wiki-js-test.wiki`, the `test-wiki` submodule at `github-wiki-to-md/test/fixtures/test-wiki`) is only a test corpus. Never use the presence or absence of a construct in it as grounds for scope or severity.
+- The test wiki (`github-wiki-js-test.wiki`, the `test-wiki` submodule at `test/fixtures/test-wiki`) is only a test corpus. Never use the presence or absence of a construct in it as grounds for scope or severity.
 
 Settled questions — do not re-litigate:
 

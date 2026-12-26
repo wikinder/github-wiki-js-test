@@ -1,15 +1,11 @@
 {
   "workspaces": {
-    "github-wiki-to-md": {
-      "entry": ["bin/*.ts", "test/**/*.ts"],
-      "project": ["lib/**/*.ts", "bin/**/*.ts", "test/**/*.ts", "*.config.ts"],
+    ".": {
+      "entry": ["bin/*.ts", "test/**/*.ts", "lint/*.test.ts"],
+      "project": ["lib/**/*.ts", "bin/**/*.ts", "test/**/*.ts", "lint/**/*.ts", "*.config.ts"],
       "stryker": {
         "config": ["stryker.config.ts"]
       }
-    },
-    ".": {
-      "entry": ["lint/*.test.ts"],
-      "project": ["lint/**/*.ts"]
     }
   },
   "ignoreBinaries": ["diff"]

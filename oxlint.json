@@ -18,7 +18,7 @@
   // The module's sources stay small enough to read: lib/ has a hard cap.
   "overrides": [
     {
-      "files": ["github-wiki-to-md/lib/**/*.ts"],
+      "files": ["lib/**/*.ts"],
       "rules": {
         // Named functions are declarations; arrows are for callbacks.
         "func-style": ["error", "declaration"],
@@ -72,7 +72,7 @@
     {
       // A comment block with no code after it is a leftover, in every
       // TypeScript tree: the module and the lint tooling itself.
-      "files": ["github-wiki-to-md/**/*.ts", "lint/**/*.ts"],
+      "files": ["lib/**/*.ts", "bin/**/*.ts", "test/**/*.ts", "lint/**/*.ts", "*.config.ts"],
       "rules": {
         "comment-rules/no-detached-comment": "error"
       }

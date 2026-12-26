@@ -22,7 +22,7 @@
       "{projectRoot}/tsconfig.json",
       "{projectRoot}/package.json",
       "{projectRoot}/project.json",
-      "{workspaceRoot}/data/site.json",
+      "{projectRoot}/data/site.json",
       "sharedGlobals"
     ],
     "moduleDocs": [

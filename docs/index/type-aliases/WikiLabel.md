@@ -1,0 +1,13 @@
+[@wikinder/github-wiki](../../index.md) / [index](../index.md) / WikiLabel
+
+# Type Alias: WikiLabel
+
+```ts
+type WikiLabel = string;
+```
+
+Defined in: [lib/meta/row.ts:14](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/meta/row.ts#L14)
+
+A META.md label: whatever an editor wrote, opaque here. Only
+unlisted and unpublished mean anything downstream; every other
+value passes through untouched, and none of them is an error.

@@ -1,0 +1,11 @@
+[@wikinder/github-wiki](../../index.md) / [format](../index.md) / WikiSpecialPage
+
+# Type Alias: WikiSpecialPage
+
+```ts
+type WikiSpecialPage = (typeof SPECIAL_PAGES)[number];
+```
+
+Defined in: [lib/special.ts:13](https://github.com/yuuki7/github-wiki-js-test/blob/main/lib/special.ts#L13)
+
+One of the special page names.
