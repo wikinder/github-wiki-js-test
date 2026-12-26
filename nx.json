@@ -14,30 +14,6 @@
       "{workspaceRoot}/.pnpmfile.mjs",
       "{workspaceRoot}/lint/**/*"
     ],
-    "siteSources": [
-      "{projectRoot}/src/**/*",
-      "{projectRoot}/public/**/*",
-      "{projectRoot}/scripts/**/*",
-      "{projectRoot}/next.config.ts",
-      "{projectRoot}/postcss.config.ts",
-      "{projectRoot}/tsconfig.json",
-      "{workspaceRoot}/data/**/*",
-      "{workspaceRoot}/github-wiki-to-md/lib/**/*",
-      "{workspaceRoot}/github-wiki-to-md/package.json",
-      "sharedGlobals",
-      "!{projectRoot}/public/assets/js/expressive-code.js"
-    ],
-    "siteTs": [
-      "{projectRoot}/src/**/*",
-      "{projectRoot}/test/**/*",
-      "{projectRoot}/scripts/**/*",
-      "{projectRoot}/*.config.ts",
-      "{projectRoot}/tsconfig.json",
-      "{projectRoot}/project.json",
-      "{workspaceRoot}/data/site.json",
-      "sharedGlobals",
-      "!{projectRoot}/test/snapshot/__snapshots__/**/*"
-    ],
     "moduleTs": [
       "{projectRoot}/lib/**/*",
       "{projectRoot}/bin/**/*",
@@ -59,18 +35,9 @@
     ]
   },
   "targetDefaults": {
-    "build": {
-      "cache": true,
-      "inputs": ["siteSources"],
-      "outputs": ["{projectRoot}/out"]
-    },
     "test": {
       "cache": true,
-      "inputs": ["moduleTs", "siteTs"]
-    },
-    "test-browser": {
-      "cache": true,
-      "inputs": ["siteTs"]
+      "inputs": ["moduleTs"]
     },
     "test-ruby": {
       "cache": true,
@@ -84,23 +51,23 @@
     },
     "test-coverage": {
       "cache": true,
-      "inputs": ["moduleTs", "siteTs"]
+      "inputs": ["moduleTs"]
     },
     "typecheck": {
       "cache": true,
-      "inputs": ["moduleTs", "siteTs"]
+      "inputs": ["moduleTs"]
     },
     "lint": {
       "cache": true,
-      "inputs": ["moduleTs", "siteTs"]
+      "inputs": ["moduleTs"]
     },
     "check-format": {
       "cache": true,
-      "inputs": ["moduleTs", "siteTs"]
+      "inputs": ["moduleTs"]
     },
     "check-exports": {
       "cache": true,
-      "inputs": ["moduleTs", "siteTs"]
+      "inputs": ["moduleTs"]
     },
     "check-docs": {
       "cache": true,

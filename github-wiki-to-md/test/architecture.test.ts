@@ -1,6 +1,5 @@
-// The repository's layering: the module reaches nothing in the site, the
-// site reaches the module only through its package entries, client code
-// reaches no server-only module, and two boundaries name data/site.json.
+// The repository's layering: the module is self-contained, and only the
+// CLI boundary names data/site.json.
 
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -28,19 +27,11 @@ const collectTsFiles = (dir: string): string[] => {
 const relative = (file: string): string => path.relative(repoRoot, file);
 const read = (file: string): string => fs.readFileSync(file, "utf8");
 const moduleDir = path.join(repoRoot, "github-wiki-to-md");
-const siteDir = path.join(repoRoot, "md-to-html");
 
-// The shipped sources of both projects; tests are not a layer.
-const sourceDirs = [
-  path.join(moduleDir, "lib"),
-  path.join(moduleDir, "bin"),
-  path.join(siteDir, "scripts"),
-  path.join(siteDir, "src"),
-];
+// The shipped sources; tests are not a layer.
+const sourceDirs = [path.join(moduleDir, "lib"), path.join(moduleDir, "bin")];
 const allSourceFiles = sourceDirs.flatMap(collectTsFiles);
 const sourceFileSet = new Set(allSourceFiles);
-const siteFiles = allSourceFiles.filter((file) => file.startsWith(siteDir));
-const moduleFiles = allSourceFiles.filter((file) => file.startsWith(moduleDir));
 
 interface ImportEdge {
   specifier: string;
@@ -96,18 +87,11 @@ const importsOf = (file: string): ImportEdge[] => {
   return edges;
 };
 
-const importsByFile = new Map(allSourceFiles.map((file) => [file, importsOf(file)]));
-const valueEdgesOf = (file: string): ImportEdge[] =>
-  (importsByFile.get(file) ?? []).filter((edge) => !edge.typeOnly);
-
-test("only the applications' boundaries name data/site.json", () => {
-  // The site's language module imports it and the wiki CLI reads it by
-  // path: the two boundaries, never a library module. Any quoted naming
-  // counts, so an fs read cannot slip past an import-only check.
-  const allowed = new Set([
-    path.join(siteDir, "src", "site-language.ts"),
-    path.join(moduleDir, "bin", "github-wiki-to-md.ts"),
-  ]);
+test("only the CLI boundary names data/site.json", () => {
+  // The wiki CLI reads it by path: the one boundary, never a library
+  // module. Any quoted naming counts, so an fs read cannot slip past an
+  // import-only check.
+  const allowed = new Set([path.join(moduleDir, "bin", "github-wiki-to-md.ts")]);
   const naming = /["'][^"']*site\.json["']/u;
   for (const file of allowed) {
     assert.ok(naming.test(read(file)), `${relative(file)} is expected to name site.json`);
@@ -122,131 +106,20 @@ test("only the applications' boundaries name data/site.json", () => {
   }
 });
 
-test("client code reaches no node builtin and no server-only module", () => {
-  // Server-only is derived, not listed by name: a node-builtin importer
-  // and everything value-importing it in turn (git, meta, markdown,
-  // page-reading, content, translations, render-entry) stays server-side.
-  const nodeImporters = new Set<string>();
+test("the module is self-contained", () => {
+  // A module file that reaches outside the module by relative path would
+  // make the package depend on this repository's layout; the package
+  // entries and bare dependencies are the only ways out.
+  assert.ok(allSourceFiles.length > 0, "the module is expected to have sources");
   for (const file of allSourceFiles) {
-    if (valueEdgesOf(file).some((edge) => edge.specifier.startsWith("node:"))) {
-      nodeImporters.add(file);
-    }
-  }
-  const serverOnly = new Set(nodeImporters);
-  let grew = true;
-  while (grew) {
-    grew = false;
-    for (const file of allSourceFiles) {
-      const reaches = valueEdgesOf(file).some(
-        (edge) => edge.resolved !== null && serverOnly.has(edge.resolved),
-      );
-      if (!serverOnly.has(file) && reaches) {
-        serverOnly.add(file);
-        grew = true;
-      }
-    }
-  }
-
-  // Named on top: node-free, but server work or heavy (page-data, home
-  // listing included, links, the schema's zod). Each path must exist, so
-  // a rename fails here instead of going stale.
-  const namedServerOnly = [
-    "md-to-html/src/pipeline/links.ts",
-    "md-to-html/src/pipeline/render-article.ts",
-    "md-to-html/src/pipeline/expressive-code.ts",
-    "md-to-html/src/routing/sitemap.ts",
-    "md-to-html/src/routing/urls.ts",
-    "md-to-html/src/site-config.ts",
-    "md-to-html/src/page-data/article-dates.ts",
-    "md-to-html/src/page-data/article-metadata.ts",
-    "md-to-html/src/page-data/article-relations.ts",
-    "md-to-html/src/page-data/home-listing.ts",
-    "md-to-html/src/page-data/home-metadata.ts",
-    "md-to-html/src/page-data/metadata-shared.ts",
-    "md-to-html/src/page-data/route-metadata.ts",
-    "github-wiki-to-md/lib/schema.ts",
-  ].map((file) => path.join(repoRoot, file));
-  for (const file of namedServerOnly) {
-    assert.ok(sourceFileSet.has(file), `${relative(file)} is named server-only but does not exist`);
-    serverOnly.add(file);
-  }
-  assert.ok(
-    serverOnly.has(path.join(siteDir, "src", "pipeline", "content.ts")),
-    "the derivation is expected to find the content pipeline server-only",
-  );
-
-  // Everything a client module value-imports is client code too, however
-  // deep: the whole reachable set is checked, not just the entry files.
-  const clientFiles = allSourceFiles.filter((file) => /^["']use client["'];/mu.test(read(file)));
-  assert.ok(clientFiles.length > 0, "the site is expected to have client modules");
-  for (const file of clientFiles) {
-    assert.ok(
-      !nodeImporters.has(file) && !namedServerOnly.includes(file),
-      `client module ${relative(file)} is itself server-only`,
-    );
-  }
-  const reachable = new Set(clientFiles);
-  const queue = [...clientFiles];
-  while (queue.length > 0) {
-    const file = queue.pop()!;
-    for (const edge of valueEdgesOf(file)) {
+    for (const edge of importsOf(file)) {
       assert.ok(
-        !edge.specifier.startsWith("node:"),
-        `client module ${relative(file)} must not import node:*`,
-      );
-      if (edge.resolved !== null) {
-        assert.ok(
-          !serverOnly.has(edge.resolved),
-          `client module ${relative(file)} must not import server-only ${relative(edge.resolved)}`,
-        );
-        if (!reachable.has(edge.resolved)) {
-          reachable.add(edge.resolved);
-          queue.push(edge.resolved);
-        }
-      }
-    }
-  }
-});
-
-test("the module is self-contained: it never imports the site", () => {
-  // The module builds on nothing of the site's. A module file that
-  // reaches into the site would make the future package depend on this
-  // application.
-  assert.ok(moduleFiles.length > 0, "the module is expected to have sources");
-  for (const file of moduleFiles) {
-    for (const edge of importsByFile.get(file) ?? []) {
-      assert.ok(
-        edge.resolved === null || !edge.resolved.startsWith(siteDir),
-        `${relative(file)} must not import from the site`,
+        edge.resolved === null || edge.resolved.startsWith(moduleDir),
+        `${relative(file)} must not import from outside the module`,
       );
       assert.ok(
         !/(?:^|\/)(?:md-to-html|components|app)\//u.test(edge.specifier),
         `${relative(file)} must not import from the site`,
-      );
-    }
-  }
-});
-
-test("the site reaches the module only through its package entries", () => {
-  // The root entry is the converter's API, format the shared vocabulary
-  // and schema the interchange format's. Any other subpath, and any
-  // relative reach into the module, is the module's own business.
-  const allowedSubpaths = new Set(["", "format", "schema"]);
-  for (const file of siteFiles) {
-    for (const edge of importsByFile.get(file) ?? []) {
-      const entry = /^@wikinder\/github-wiki(?:\/([^"']+))?$/u.exec(edge.specifier);
-      if (entry) {
-        const subpath = entry[1] ?? "";
-        assert.ok(
-          allowedSubpaths.has(subpath),
-          `${relative(file)} imports @wikinder/github-wiki/${subpath}: the module's entries are its root, format and schema`,
-        );
-      }
-      assert.ok(
-        !edge.specifier.startsWith(".") ||
-          edge.resolved === null ||
-          !edge.resolved.startsWith(moduleDir),
-        `${relative(file)} reaches into the module by relative path: use its package entries`,
       );
     }
   }

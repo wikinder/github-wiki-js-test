@@ -7,32 +7,10 @@
         "config": ["stryker.config.ts"]
       }
     },
-    "md-to-html": {
-      "entry": [
-        "src/app/**/page.tsx",
-        "src/app/**/layout.tsx",
-        "src/app/**/not-found.tsx",
-        "src/app/**/error.tsx",
-        "src/app/**/global-error.tsx",
-        "src/app/**/robots.ts",
-        "src/app/**/sitemap.ts",
-        "scripts/*.ts",
-        "test/**/*.ts"
-      ],
-      "project": ["src/**/*.{ts,tsx,css}", "scripts/**/*.ts", "test/**/*.ts"],
-      "stryker": {
-        "config": ["stryker.config.ts"]
-      }
-    },
     ".": {
       "entry": ["lint/*.test.ts"],
       "project": ["lint/**/*.ts"]
     }
   },
-  "ignoreDependencies": [
-    "@mathjax/mathjax-euler-font-extension",
-    "@mathjax/mathjax-newcm-font",
-    "mathjax"
-  ],
   "ignoreBinaries": ["diff"]
 }

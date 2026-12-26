@@ -6,15 +6,15 @@
 type WikiLanguageDetector = (text) => string;
 ```
 
-Defined in: [github-wiki-to-md/lib/language.ts:8](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/language.ts#L8)
+Defined in: [github-wiki-to-md/lib/language.ts:8](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/language.ts#L8)
 
 Names a text's language code: the detector the caller supplies.
 
 ## Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `text` | `string` |
+| Parameter | Type     |
+| --------- | -------- |
+| `text`    | `string` |
 
 ## Returns
 

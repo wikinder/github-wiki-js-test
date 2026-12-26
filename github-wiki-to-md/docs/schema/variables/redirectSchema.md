@@ -13,6 +13,6 @@ const redirectSchema: ZodObject<{
 }, $strict>;
 ```
 
-Defined in: [github-wiki-to-md/lib/schema.ts:63](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/schema.ts#L63)
+Defined in: [github-wiki-to-md/lib/schema.ts:63](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/schema.ts#L63)
 
 The front matter of one redirect.

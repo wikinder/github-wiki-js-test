@@ -24,17 +24,15 @@ export default {
   excludePrivate: true,
   excludeInternal: true,
   githubPages: false,
-  // Source links name the branch, not the commit: a commit hash in the
-  // generated pages would make the freshness check fail after every commit.
-  // The template is explicit because the remote's spelling (SSH or HTTPS)
-  // must not change the generated pages.
+  // Source links name the branch, not the commit, and the template is
+  // explicit: neither a commit hash nor the remote's spelling (SSH or
+  // HTTPS) may change the generated pages.
   gitRevision: "main",
   // A worktree's .git is a file, which TypeDoc's repository discovery
-  // does not recognize, so source links would vanish there. Assuming
-  // the repository makes generation identical in every checkout; the
-  // template carries the lib prefix the assumed root leaves off.
+  // does not recognize. Assuming the repository makes generation
+  // identical in every checkout; the template carries the lib prefix.
   sourceLinkTemplate:
-    "https://github.com/yuuki7/github-wiki-to-html/blob/{gitRevision}/github-wiki-to-md/lib/{path}#L{line}",
+    "https://github.com/yuuki7/github-wiki-js-test/blob/{gitRevision}/github-wiki-to-md/lib/{path}#L{line}",
   disableGit: true,
   cleanOutputDir: true,
   plugin: ["typedoc-plugin-markdown"],

@@ -2,7 +2,7 @@
 
 # Class: Wiki
 
-Defined in: [github-wiki-to-md/lib/index.ts:36](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/index.ts#L36)
+Defined in: [github-wiki-to-md/lib/index.ts:36](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/index.ts#L36)
 
 A GitHub Wiki repository: its pages, history and metadata, with the Markdown
 export as one capability. Reading a page reads that page; the export and
@@ -18,7 +18,7 @@ the metadata sync are the operations that resolve the whole wiki.
 get head(): string;
 ```
 
-Defined in: [github-wiki-to-md/lib/index.ts:98](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/index.ts#L98)
+Defined in: [github-wiki-to-md/lib/index.ts:98](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/index.ts#L98)
 
 The wiki's HEAD commit id.
 
@@ -34,22 +34,22 @@ The wiki's HEAD commit id.
 getMetaRow(slug): WikiMetaRow | undefined;
 ```
 
-Defined in: [github-wiki-to-md/lib/index.ts:147](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/index.ts#L147)
+Defined in: [github-wiki-to-md/lib/index.ts:147](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/index.ts#L147)
 
 One page's META row, synced with the history -- the row the export
 writes its front matter from. None when no metadata file is used.
 
 #### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `slug` | `string` |
+| Parameter | Type     |
+| --------- | -------- |
+| `slug`    | `string` |
 
 #### Returns
 
 [`WikiMetaRow`](../interfaces/WikiMetaRow.md) \| `undefined`
 
-***
+---
 
 ### getMetaRows()
 
@@ -57,7 +57,7 @@ writes its front matter from. None when no metadata file is used.
 getMetaRows(): Map<string, WikiMetaRow>;
 ```
 
-Defined in: [github-wiki-to-md/lib/index.ts:139](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/index.ts#L139)
+Defined in: [github-wiki-to-md/lib/index.ts:139](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/index.ts#L139)
 
 The META rows as the file holds them (empty with no file or ignoreMeta).
 
@@ -65,7 +65,7 @@ The META rows as the file holds them (empty with no file or ignoreMeta).
 
 `Map`\<`string`, [`WikiMetaRow`](../interfaces/WikiMetaRow.md)\>
 
-***
+---
 
 ### getPage()
 
@@ -73,21 +73,21 @@ The META rows as the file holds them (empty with no file or ignoreMeta).
 getPage(slug): WikiPage | undefined;
 ```
 
-Defined in: [github-wiki-to-md/lib/index.ts:108](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/index.ts#L108)
+Defined in: [github-wiki-to-md/lib/index.ts:108](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/index.ts#L108)
 
 The page with this slug, if the wiki has it.
 
 #### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `slug` | `string` |
+| Parameter | Type     |
+| --------- | -------- |
+| `slug`    | `string` |
 
 #### Returns
 
 [`WikiPage`](WikiPage.md) \| `undefined`
 
-***
+---
 
 ### getPages()
 
@@ -95,7 +95,7 @@ The page with this slug, if the wiki has it.
 getPages(): WikiPage[];
 ```
 
-Defined in: [github-wiki-to-md/lib/index.ts:126](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/index.ts#L126)
+Defined in: [github-wiki-to-md/lib/index.ts:126](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/index.ts#L126)
 
 The wiki's pages: the generated originals, and the special pages.
 
@@ -103,7 +103,7 @@ The wiki's pages: the generated originals, and the special pages.
 
 [`WikiPage`](WikiPage.md)[]
 
-***
+---
 
 ### getText()
 
@@ -111,21 +111,21 @@ The wiki's pages: the generated originals, and the special pages.
 getText(name): string;
 ```
 
-Defined in: [github-wiki-to-md/lib/index.ts:103](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/index.ts#L103)
+Defined in: [github-wiki-to-md/lib/index.ts:103](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/index.ts#L103)
 
 A page's raw text, by file name in the wiki root.
 
 #### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `name` | `string` |
+| Parameter | Type     |
+| --------- | -------- |
+| `name`    | `string` |
 
 #### Returns
 
 `string`
 
-***
+---
 
 ### syncMeta()
 
@@ -133,7 +133,7 @@ A page's raw text, by file name in the wiki root.
 syncMeta(): Map<string, WikiMetaRow>;
 ```
 
-Defined in: [github-wiki-to-md/lib/index.ts:152](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/index.ts#L152)
+Defined in: [github-wiki-to-md/lib/index.ts:152](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/index.ts#L152)
 
 META.md synchronized with the history as it stands now.
 
@@ -141,7 +141,7 @@ META.md synchronized with the history as it stands now.
 
 `Map`\<`string`, [`WikiMetaRow`](../interfaces/WikiMetaRow.md)\>
 
-***
+---
 
 ### toMarkdown()
 
@@ -149,7 +149,7 @@ META.md synchronized with the history as it stands now.
 toMarkdown(): Map<string, WikiOutputContent>;
 ```
 
-Defined in: [github-wiki-to-md/lib/index.ts:166](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/index.ts#L166)
+Defined in: [github-wiki-to-md/lib/index.ts:166](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/index.ts#L166)
 
 The Markdown export of every page, by path. Pure: nothing is written.
 The metadata is re-synced first, so the export never reads rows a
@@ -159,7 +159,7 @@ page read earlier left stale.
 
 `Map`\<`string`, [`WikiOutputContent`](../type-aliases/WikiOutputContent.md)\>
 
-***
+---
 
 ### writeMeta()
 
@@ -167,7 +167,7 @@ page read earlier left stale.
 writeMeta(): void;
 ```
 
-Defined in: [github-wiki-to-md/lib/index.ts:157](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/index.ts#L157)
+Defined in: [github-wiki-to-md/lib/index.ts:157](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/index.ts#L157)
 
 Writes the synced rows back to the metadata file, atomically.
 
@@ -175,7 +175,7 @@ Writes the synced rows back to the metadata file, atomically.
 
 `void`
 
-***
+---
 
 ### open()
 
@@ -183,17 +183,17 @@ Writes the synced rows back to the metadata file, atomically.
 static open(wikiDirectory, options?): Promise<Wiki>;
 ```
 
-Defined in: [github-wiki-to-md/lib/index.ts:89](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/index.ts#L89)
+Defined in: [github-wiki-to-md/lib/index.ts:89](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/index.ts#L89)
 
 Opens a wiki repository. The site language is normalized once, here:
 an unusable value becomes "und" for every later use.
 
 #### Parameters
 
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `wikiDirectory` | `string` | The wiki's local working directory (a git repository; never a URL). |
-| `options?` | [`WikiOptions`](../interfaces/WikiOptions.md) | The build's settings. |
+| Parameter       | Type                                          | Description                                                         |
+| --------------- | --------------------------------------------- | ------------------------------------------------------------------- |
+| `wikiDirectory` | `string`                                      | The wiki's local working directory (a git repository; never a URL). |
+| `options?`      | [`WikiOptions`](../interfaces/WikiOptions.md) | The build's settings.                                               |
 
 #### Returns
 

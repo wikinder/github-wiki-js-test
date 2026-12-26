@@ -6,6 +6,6 @@
 type WikiArticleData = z.infer<typeof articleSchema>;
 ```
 
-Defined in: [github-wiki-to-md/lib/schema.ts:99](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/schema.ts#L99)
+Defined in: [github-wiki-to-md/lib/schema.ts:99](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/schema.ts#L99)
 
 One article's front matter, as parsed.

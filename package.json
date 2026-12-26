@@ -1,12 +1,8 @@
 {
-  "name": "github-wiki-to-html",
+  "name": "github-wiki-js-test",
   "private": true,
   "type": "module",
-  "scripts": {
-    "preview": "serve -l tcp://127.0.0.1:4321 md-to-html/out"
-  },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
     "@stryker-mutator/api": "^10.1.1",
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/typescript-checker": "^10.1.1",
@@ -22,7 +18,6 @@
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "oxlint-plugin-eslint": "^1.97.0",
-    "serve": "^14.2.8",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },

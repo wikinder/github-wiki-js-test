@@ -1,17 +1,13 @@
 {
   // Policy: oxlint's defaults, plus only entries measurement proves load-bearing.
-  // The plugins load the TypeScript and React rules; without them the hooks
-  // rules do not exist (probe: a missing-dependency effect drew no finding).
-  "plugins": ["typescript", "react"],
+  "plugins": ["typescript"],
   // correctness is oxlint's default category, raised to error: out-of-box severity is warn and the
   // lint run exits 0 on warnings (probe: a debugger statement passed).
   "categories": {
     "correctness": "error"
   },
   // No ignorePatterns: the lint commands name their trees, and generated
-  // output (the site's out/ and .next/) is already excluded through
-  // .gitignore, which oxlint honours (probe: a debugger statement planted
-  // in either drew no finding, the same file outside them did).
+  // output is already excluded through .gitignore, which oxlint honours.
   "jsPlugins": [
     "eslint-plugin-no-comment-slop",
     { "name": "jsdoc-js", "specifier": "eslint-plugin-jsdoc" },
@@ -75,13 +71,8 @@
     },
     {
       // A comment block with no code after it is a leftover, in every
-      // TypeScript tree: both projects and the lint tooling itself.
-      "files": [
-        "github-wiki-to-md/**/*.ts",
-        "md-to-html/**/*.ts",
-        "md-to-html/**/*.tsx",
-        "lint/**/*.ts"
-      ],
+      // TypeScript tree: the module and the lint tooling itself.
+      "files": ["github-wiki-to-md/**/*.ts", "lint/**/*.ts"],
       "rules": {
         "comment-rules/no-detached-comment": "error"
       }
@@ -96,12 +87,6 @@
         "max": 3,
         "headerMax": 5
       }
-    ],
-    // Inactive by default (probe: conditional and post-early-return
-    // hook calls drew no finding).
-    "react/rules-of-hooks": "error",
-    // A warning by default, which the lint run does not fail on; as an
-    // error, a missing dependency fails the run.
-    "react/exhaustive-deps": "error"
+    ]
   }
 }

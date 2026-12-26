@@ -2,17 +2,17 @@
 
 # Class: WikiPage
 
-Defined in: [github-wiki-to-md/lib/page.ts:31](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/page.ts#L31)
+Defined in: [github-wiki-to-md/lib/page.ts:31](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/page.ts#L31)
 
 One page: its slug, file name, language, and what it holds.
 
 ## Properties
 
-| Property | Modifier | Type | Defined in |
-| ------ | ------ | ------ | ------ |
-| <a id="language"></a> `language` | `readonly` | `string` \| `null` | [github-wiki-to-md/lib/page.ts:34](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/page.ts#L34) |
-| <a id="name"></a> `name` | `readonly` | `string` | [github-wiki-to-md/lib/page.ts:33](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/page.ts#L33) |
-| <a id="slug"></a> `slug` | `readonly` | `string` | [github-wiki-to-md/lib/page.ts:32](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/page.ts#L32) |
+| Property                         | Modifier   | Type               | Defined in                                                                                                                    |
+| -------------------------------- | ---------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| <a id="language"></a> `language` | `readonly` | `string` \| `null` | [github-wiki-to-md/lib/page.ts:34](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/page.ts#L34) |
+| <a id="name"></a> `name`         | `readonly` | `string`           | [github-wiki-to-md/lib/page.ts:33](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/page.ts#L33) |
+| <a id="slug"></a> `slug`         | `readonly` | `string`           | [github-wiki-to-md/lib/page.ts:32](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/page.ts#L32) |
 
 ## Methods
 
@@ -22,7 +22,7 @@ One page: its slug, file name, language, and what it holds.
 getSource(): string;
 ```
 
-Defined in: [github-wiki-to-md/lib/page.ts:51](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/page.ts#L51)
+Defined in: [github-wiki-to-md/lib/page.ts:51](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/page.ts#L51)
 
 The raw GitHub Wiki Markdown, as the wiki holds it.
 
@@ -30,7 +30,7 @@ The raw GitHub Wiki Markdown, as the wiki holds it.
 
 `string`
 
-***
+---
 
 ### isSpecial()
 
@@ -38,7 +38,7 @@ The raw GitHub Wiki Markdown, as the wiki holds it.
 isSpecial(): boolean;
 ```
 
-Defined in: [github-wiki-to-md/lib/page.ts:46](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/page.ts#L46)
+Defined in: [github-wiki-to-md/lib/page.ts:46](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/page.ts#L46)
 
 Whether this page is treated as a special page.
 
@@ -46,7 +46,7 @@ Whether this page is treated as a special page.
 
 `boolean`
 
-***
+---
 
 ### toMarkdown()
 
@@ -54,7 +54,7 @@ Whether this page is treated as a special page.
 toMarkdown(): string;
 ```
 
-Defined in: [github-wiki-to-md/lib/page.ts:56](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/page.ts#L56)
+Defined in: [github-wiki-to-md/lib/page.ts:56](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/page.ts#L56)
 
 The GFM body, internal links routed for the page's language.
 
@@ -62,7 +62,7 @@ The GFM body, internal links routed for the page's language.
 
 `string`
 
-***
+---
 
 ### toYamlMarkdown()
 
@@ -70,7 +70,7 @@ The GFM body, internal links routed for the page's language.
 toYamlMarkdown(): string;
 ```
 
-Defined in: [github-wiki-to-md/lib/page.ts:65](https://github.com/yuuki7/github-wiki-to-html/blob/main/github-wiki-to-md/lib/page.ts#L65)
+Defined in: [github-wiki-to-md/lib/page.ts:65](https://github.com/yuuki7/github-wiki-js-test/blob/main/github-wiki-to-md/lib/page.ts#L65)
 
 The YAML front matter and the GFM body. Unlike toMarkdown, this reads the
 git history for the dates, and refuses a page that is not committed.

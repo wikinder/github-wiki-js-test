@@ -9,10 +9,7 @@
       "executor": "nx:run-commands",
       "options": {
         "parallel": false,
-        "commands": [
-          "pnpm install && pnpm exec playwright install chromium",
-          "bundle check || bundle install"
-        ]
+        "commands": ["pnpm install", "bundle check || bundle install"]
       }
     },
     "check-exports": {
