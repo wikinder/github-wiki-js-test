@@ -1,0 +1,21 @@
+{
+  "id": "meta-incremental-curated",
+  "title": "Incremental sync keeps curated fields on an unchanged page and derives a new page's row",
+  "provenance": "spec",
+  "options": { "siteLanguage": "en", "metaFile": true, "prevHeadStep": 1 },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] | curator | 2024-05-06T07:08:09Z | 2024-05-06T07:08:09Z | en |  |  |\n",
+          "Foo.md": "First.\n"
+        }
+      },
+      { "files": { "Bar.md": "Second.\n" } }
+    ]
+  },
+  "expected": {
+    "en/Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"curator\"\n\"creation_date\": \"2024-05-06T07:08:09Z\"\n\"modified_date\": \"2024-05-06T07:08:09Z\"\n\"language\": \"en\"\n---\n\nFirst.\n",
+    "en/Bar.md": "---\n\"type\": \"article\"\n\"title\": \"Bar\"\n\"slug\": \"Bar\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-02T00:00:00Z\"\n\"modified_date\": \"2025-01-02T00:00:00Z\"\n\"language\": \"en\"\n---\n\nSecond.\n"
+  }
+}

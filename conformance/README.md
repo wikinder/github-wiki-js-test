@@ -21,7 +21,7 @@ Language-agnostic input/expected-output pairs that define correctness. Each case
 ```
 
 - `provenance`: `spec` (stated invariant), `oracle` (pinned against gollum-lib), or `verified-github` (empirically verified behaviour).
-- `options`: `siteLanguage` (string or `null`) and `metaFile` (`true` when `META.md` is read). Both default to `null` / `false`, the module's opt-in defaults. No language detector is injected, so language comes only from META rows and `siteLanguage`.
+- `options`: `siteLanguage` (string or `null`), `metaFile` (`true` when `META.md` is read), and `prevHeadStep` (the 1-based step whose commit id is passed as `prevHead` for incremental synchronisation). All default to `null` / `false`, the module's opt-in defaults. No language detector is injected, so language comes only from META rows and `siteLanguage`.
 - `input.steps`: each step is a commit. `files` adds or overwrites named text files; `assets` adds or overwrites base64-encoded binary files; `delete` removes named files; `author` (default `fixture`) sets the commit's author. Step `i` commits at `2025-01-<i+1>T00:00:00Z`, so author and dates in front matter are deterministic.
 - `expected`: output path to exact exported text. `expectedAssets`: output path to exact exported bytes as base64. Every expected path must exist with those bytes, and no other path may be emitted.
 

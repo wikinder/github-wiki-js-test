@@ -23,6 +23,7 @@ const caseSchema = z
     options: z.object({
       siteLanguage: z.string().nullable(),
       metaFile: z.boolean(),
+      prevHeadStep: z.number().int().nonnegative().nullable().default(null),
     }),
     input: z.object({
       steps: z
@@ -63,6 +64,12 @@ function loadCases(): ConformanceCase[] {
     assert.equal(parsed.id, path.basename(name, ".json"), `${name}: id must match the file name`);
     assert.ok(!ids.has(parsed.id), `duplicate conformance case: ${parsed.id}`);
     ids.add(parsed.id);
+    if (parsed.options.prevHeadStep !== null) {
+      assert.ok(
+        parsed.options.prevHeadStep < parsed.input.steps.length,
+        `${parsed.id}: prevHeadStep is out of range`,
+      );
+    }
     for (const [outputPath, content] of [
       ...Object.entries(parsed.expected),
       ...Object.entries(parsed.expectedAssets),
@@ -77,7 +84,7 @@ function loadCases(): ConformanceCase[] {
   });
 }
 
-function buildWikiInput(entry: ConformanceCase, dir: string): void {
+function buildWikiInput(entry: ConformanceCase, dir: string): string[] {
   const git = (args: string[], date: string, author: string): void => {
     execFileSync("git", args, {
       cwd: dir,
@@ -93,6 +100,7 @@ function buildWikiInput(entry: ConformanceCase, dir: string): void {
     });
   };
   git(["init", "-q"], "2025-01-01T00:00:00Z", "fixture");
+  const heads: string[] = [];
   entry.input.steps.forEach((step, index) => {
     const date = `2025-01-${String(index + 1).padStart(2, "0")}T00:00:00Z`;
     for (const name of step.delete) {
@@ -110,16 +118,21 @@ function buildWikiInput(entry: ConformanceCase, dir: string): void {
     }
     git(["add", "-A"], date, step.author);
     git(["commit", "-qm", `step ${index + 1}`], date, step.author);
+    heads.push(execFileSync("git", ["rev-parse", "HEAD"], { cwd: dir, encoding: "utf8" }).trim());
   });
+  return heads;
 }
 
 async function runCase(entry: ConformanceCase): Promise<Record<string, string>> {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wiki-conformance-"));
   try {
-    buildWikiInput(entry, dir);
+    const heads = buildWikiInput(entry, dir);
+    const prevHead =
+      entry.options.prevHeadStep === null ? null : (heads[entry.options.prevHeadStep] ?? null);
     const wiki = await Wiki.open(dir, {
       metaFile: entry.options.metaFile ? path.join(dir, "META.md") : null,
       siteLanguage: entry.options.siteLanguage,
+      prevHead,
     });
     const outputs = wiki.toMarkdown();
     assert.deepEqual(

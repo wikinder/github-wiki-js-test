@@ -8,7 +8,7 @@ import type { WikiMetaSyncHost } from "./source.ts";
 import { getTitle } from "../slugs.ts";
 import { absorbRenames, resolveRedirectRows, pruneCollidingAliases } from "./redirects.ts";
 import type { WikiMetaRow } from "./row.ts";
-import { getInheritedRow, refreshRow } from "./rows.ts";
+import { fillBlankHistoryFields, getInheritedRow, refreshRow } from "./rows.ts";
 import { getBasenameSlug } from "../page-reading.ts";
 import { loadMeta } from "./table.ts";
 
@@ -28,6 +28,7 @@ function syncUnchanged(
     const slug = getBasenameSlug(page);
     const current = rows.get(slug);
     if (current && current.redirectTo === null) {
+      rows.set(slug, fillBlankHistoryFields(host, page, current));
       continue;
     }
     const inherited = getInheritedRow(host, previously, page, slug);
@@ -89,7 +90,8 @@ export function syncMeta(
       continue;
     }
     if (changed !== null && inherited && !changed.includes(page)) {
-      rows.set(slug, { ...inherited, slug, title: getTitle(slug), redirectTo: null });
+      const filled = fillBlankHistoryFields(host, page, inherited);
+      rows.set(slug, { ...filled, slug, title: getTitle(slug), redirectTo: null });
       continue;
     }
     rows.set(slug, refreshRow(host, page, inherited));

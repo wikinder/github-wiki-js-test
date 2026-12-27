@@ -31,6 +31,27 @@ export function getInheritedRow(
   return null;
 }
 
+/**
+ * Fills blank author and date cells from git history; curated non-empty values still win.
+ * A blank cell means unwritten, so the creator is the oldest commit's author with or
+ * without the table.
+ */
+export function fillBlankHistoryFields(
+  host: WikiMetaSyncHost,
+  page: string,
+  row: WikiMetaRow,
+): WikiMetaRow {
+  const bounds = host.getCommitBounds(page);
+  const first = bounds.earliest;
+  const last = bounds.latest;
+  return {
+    ...row,
+    author: row.author || (first ? first.author : row.author),
+    creationDate: row.creationDate || (first ? getCommitTime(first) : row.creationDate),
+    modifiedDate: row.modifiedDate || (last ? getCommitTime(last) : row.modifiedDate),
+  };
+}
+
 /** Rebuilds one article row, keeping curated fields and refreshing the date. */
 export function refreshRow(
   host: WikiMetaSyncHost,
@@ -39,18 +60,14 @@ export function refreshRow(
 ): WikiMetaRow {
   const slug = getBasenameSlug(page);
   const bounds = host.getCommitBounds(page);
-  const first = bounds.earliest;
-  const last = bounds.latest;
   if (previous) {
-    // A blank curated cell means unwritten: the creator is the oldest commit's
-    // author, with or without the table. Curated non-empty values still win.
+    const filled = fillBlankHistoryFields(host, page, previous);
+    const last = bounds.latest;
     return {
-      ...previous,
+      ...filled,
       slug,
       title: getTitle(slug),
-      author: previous.author || (first ? first.author : previous.author),
-      creationDate: previous.creationDate || (first ? getCommitTime(first) : previous.creationDate),
-      modifiedDate: last ? getCommitTime(last) : previous.modifiedDate,
+      modifiedDate: last ? getCommitTime(last) : filled.modifiedDate,
       redirectTo: null,
       label: previous.label,
     };
