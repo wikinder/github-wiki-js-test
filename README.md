@@ -10,6 +10,7 @@ The site that renders the wiki is a separate project (`wikinder-site-test`); thi
 ## Directory structure
 
 - `.bundle/config` — Ruby Bundler config for project-local gem installation
+- `spec/gfm.md` — The GHW Markdown dialect specification: the GFM specification as the base language, followed by this project's executable delta
 - `conformance/`
   - `cases/` — Language-agnostic input/expected-output JSON cases that define the export format
   - `README.md` — The case data format and mechanical checks
@@ -56,8 +57,9 @@ The tasks are Nx targets in `project.json`; run them through Nx (`pnpm exec nx <
   Installs the NPM and Ruby dependencies.
 - `pnpm exec nx check github-wiki-js-test`
   Runs the linter, type and format checks, including the lint rule and the root configuration files.
-- `pnpm exec nx format github-wiki-js-test`
-  Formats the source and configuration files.
+- `pnpm exec nx run github-wiki-js-test:format`
+  Formats the source and configuration files with Oxfmt.
+  (`nx format` without `run …:` is Nx's built-in Prettier command and does not run this target; `.prettierignore` keeps it away from `spec/` and `docs/`.)
 - `pnpm exec nx test github-wiki-js-test`
   Runs the module's unit tests and the lint rule's tests.
   - `… test-changed github-wiki-js-test`
