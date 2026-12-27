@@ -58,9 +58,9 @@ function rewriteLegacyArticle(
   emitted: Set<string>,
   rewritten: string[],
 ): void {
-  if (cells.length !== META_HEADERS.length) {
-    // A row of the wrong width is re-emitted as-is in shape, so the parse
-    // raises its usual error for it.
+  // Legacy rows had six cells (Aliases where Redirect to now sits), one fewer
+  // than the current seven; wrong widths pass through to the usual parse error.
+  if (cells.length !== META_HEADERS.length - 1) {
     rewritten.push(renderTableLine(cells));
     return;
   }
