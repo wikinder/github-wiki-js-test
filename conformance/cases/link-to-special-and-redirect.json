@@ -1,0 +1,22 @@
+{
+  "id": "link-to-special-and-redirect",
+  "title": "Links to special pages stay unprefixed and links to old names follow the redirect row's routing",
+  "provenance": "spec",
+  "options": { "siteLanguage": "en", "metaFile": true },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Old Name]] |  |  |  |  | [[New]] |  |\n",
+          "New.md": "See [[Home]] and [[Old Name]].\n",
+          "Home.md": "Welcome.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "en/New.md": "---\n\"type\": \"article\"\n\"title\": \"New\"\n\"slug\": \"New\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n---\n\nSee [Home](/Home) and [Old Name](/Old-Name).\n",
+    "en/Home.md": "---\n\"type\": \"special\"\n\"title\": \"Home\"\n\"slug\": \"Home\"\n\"language\": \"en\"\n---\n\nWelcome.\n",
+    "Old-Name.md": "---\n\"type\": \"redirect\"\n\"title\": \"Old Name\"\n\"slug\": \"Old-Name\"\n\"target_slug\": \"New\"\n\"language\": \"\"\n---\n\n"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "toc-literal",
+  "title": "TOC literals pass through verbatim in Markdown text and HTML text nodes",
+  "provenance": "oracle",
+  "options": { "siteLanguage": null, "metaFile": false },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "Foo.md": "Intro\n[[_TOC_]]\n[[__TOC__]]\n\n<p>[[__TOC__]] in HTML</p>\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\nIntro\n[[_TOC_]]\n[[__TOC__]]\n\n<p>[[__TOC__]] in HTML</p>\n"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "asset-mixed-languages",
+  "title": "An asset is copied into every emitted language directory and the root when a languageless page could reference it",
+  "provenance": "spec",
+  "options": { "siteLanguage": null, "metaFile": true },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] |  |  |  | ja |  |  |\n",
+          "Foo.md": "![[kuma.png]]\n",
+          "Bar.md": "Languageless.\n"
+        },
+        "assets": { "kuma.png": "iVBORw0KGgr//gAB" }
+      }
+    ]
+  },
+  "expected": {
+    "ja/Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"ja\"\n---\n\n![kuma](kuma.png)\n",
+    "Bar.md": "---\n\"type\": \"article\"\n\"title\": \"Bar\"\n\"slug\": \"Bar\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\nLanguageless.\n"
+  },
+  "expectedAssets": {
+    "ja/kuma.png": "iVBORw0KGgr//gAB",
+    "kuma.png": "iVBORw0KGgr//gAB"
+  }
+}

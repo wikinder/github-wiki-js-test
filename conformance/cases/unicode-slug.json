@@ -1,0 +1,20 @@
+{
+  "id": "unicode-slug",
+  "title": "Non-ASCII slugs are percent-encoded in link destinations and kept readable in labels",
+  "provenance": "verified-github",
+  "options": { "siteLanguage": null, "metaFile": false },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "二次方程式.md": "日本語のページ。\n",
+          "Foo.md": "See [[二次方程式]] and [[日本語|二次方程式]].\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "二次方程式.md": "---\n\"type\": \"article\"\n\"title\": \"二次方程式\"\n\"slug\": \"二次方程式\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\n日本語のページ。\n",
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\nSee [二次方程式](/%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B%E5%BC%8F) and [日本語](/%E4%BA%8C%E6%AC%A1%E6%96%B9%E7%A8%8B%E5%BC%8F).\n"
+  }
+}

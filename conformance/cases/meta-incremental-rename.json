@@ -1,0 +1,22 @@
+{
+  "id": "meta-incremental-rename",
+  "title": "An incremental sync absorbs a rename into the redirect rows and keeps the page's curated fields",
+  "provenance": "spec",
+  "options": { "siteLanguage": "en", "metaFile": true, "prevHeadStep": 1 },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Old]] | curator | 2024-05-06T07:08:09Z | 2024-05-06T07:08:09Z | en |  | unlisted |\n",
+          "Old.md": "Content.\n"
+        }
+      },
+      { "delete": ["Old.md"], "files": { "New.md": "Content.\n" } }
+    ]
+  },
+  "expected": {
+    "en/New.md": "---\n\"type\": \"article\"\n\"title\": \"New\"\n\"slug\": \"New\"\n\"author\": \"curator\"\n\"creation_date\": \"2024-05-06T07:08:09Z\"\n\"modified_date\": \"2025-01-02T00:00:00Z\"\n\"language\": \"en\"\n\"label\": \"unlisted\"\n---\n\nContent.\n",
+    "en/Old.md": "---\n\"type\": \"redirect\"\n\"title\": \"Old\"\n\"slug\": \"Old\"\n\"target_slug\": \"New\"\n\"language\": \"en\"\n---\n\n"
+  },
+  "expectedMeta": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[New]] | curator | 2024-05-06T07:08:09Z | 2025-01-02T00:00:00Z | en | | unlisted |\n| [[Old]] | | | | | [[New]] | |\n"
+}
