@@ -1,0 +1,20 @@
+{
+  "id": "redirect-from-meta",
+  "title": "A META redirect row emits a redirect page with its target slug and no language",
+  "provenance": "oracle",
+  "options": { "siteLanguage": "en", "metaFile": true },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Old Name]] |  |  |  |  | [[New Name]] |  |\n",
+          "New-Name.md": "New content.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "en/New-Name.md": "---\n\"type\": \"article\"\n\"title\": \"New Name\"\n\"slug\": \"New-Name\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n---\n\nNew content.\n",
+    "Old-Name.md": "---\n\"type\": \"redirect\"\n\"title\": \"Old Name\"\n\"slug\": \"Old-Name\"\n\"target_slug\": \"New-Name\"\n\"language\": \"\"\n---\n\n"
+  }
+}

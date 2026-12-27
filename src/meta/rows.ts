@@ -39,12 +39,17 @@ export function refreshRow(
 ): WikiMetaRow {
   const slug = getBasenameSlug(page);
   const bounds = host.getCommitBounds(page);
+  const first = bounds.earliest;
   const last = bounds.latest;
   if (previous) {
+    // A blank curated cell means unwritten: the creator is the oldest commit's
+    // author, with or without the table. Curated non-empty values still win.
     return {
       ...previous,
       slug,
       title: getTitle(slug),
+      author: previous.author || (first ? first.author : previous.author),
+      creationDate: previous.creationDate || (first ? getCommitTime(first) : previous.creationDate),
       modifiedDate: last ? getCommitTime(last) : previous.modifiedDate,
       redirectTo: null,
       label: previous.label,

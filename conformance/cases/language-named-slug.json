@@ -1,0 +1,21 @@
+{
+  "id": "language-named-slug",
+  "title": "An article whose slug names a language lives under its own language prefix, not at the home URL",
+  "provenance": "spec",
+  "options": { "siteLanguage": "en", "metaFile": true },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[ja]] |  |  |  | en |  |  |\n",
+          "ja.md": "Article about Japanese.\n",
+          "Home.md": "Welcome.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "en/ja.md": "---\n\"type\": \"article\"\n\"title\": \"ja\"\n\"slug\": \"ja\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n---\n\nArticle about Japanese.\n",
+    "en/Home.md": "---\n\"type\": \"special\"\n\"title\": \"Home\"\n\"slug\": \"Home\"\n\"language\": \"en\"\n---\n\nWelcome.\n"
+  }
+}

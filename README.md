@@ -10,6 +10,9 @@ The site that renders the wiki is a separate project (`wikinder-site-test`); thi
 ## Directory structure
 
 - `.bundle/config` — Ruby Bundler config for project-local gem installation
+- `conformance/`
+  - `cases/` — Language-agnostic input/expected-output JSON cases that define the export format
+  - `README.md` — The case data format and mechanical checks
 - `data/`
   - `md/` — GFM converted from the wiki by the CLI
   - `site.json` — Site metadata; the CLI reads its language keys
@@ -108,7 +111,7 @@ This project uses the following tools for maintainability:
 
 ### Test design
 
-- Ground truth stands outside the implementation. Tests are written from the specification, from behaviour verified on the real GitHub Wiki, and from fixtures — never from the implementation's current output. A test that would pass unchanged against a wrong implementation is not a test.
+- Ground truth stands outside the implementation. Tests are written from the specification, from behaviour verified on the real GitHub Wiki, and from fixtures — never from the implementation's current output. A test that would pass unchanged against a wrong implementation is not a test. The language-agnostic cases in `conformance/cases/` are the primary executable definition of the exported format; `test/conformance.test.ts` runs them.
 - Behaviour is pinned at boundaries: URL semantics, the export's output shapes. Tests that reach into internals break under refactoring and are not written.
 - Adequacy is measured, not judged. `pnpm exec nx test-mutation github-wiki-js-test` runs Stryker over the files named in `stryker.config.ts` and reports a mutation score; no baseline is recorded for the current tree yet; that file is where the next periodic run records it, with the equivalent mutants triaged then. It runs periodically, not in the check chain — minutes, not seconds.
 - Property-based tests (fast-check) stand beside the example tests for the pure cores: the examples pin the readings that matter, the properties pin the shape for every generated input.

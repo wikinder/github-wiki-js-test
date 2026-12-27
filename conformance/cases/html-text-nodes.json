@@ -1,0 +1,18 @@
+{
+  "id": "html-text-nodes",
+  "title": "Raw HTML rewrites wikilinks in text nodes only, never in comments, scripts or attributes",
+  "provenance": "oracle",
+  "options": { "siteLanguage": null, "metaFile": false },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "Foo.md": "<!-- keep [[keep]] -->\n<script>\nvar x = '[[keep]]';\n</script>\n<td>Founder of [[bear]]</td>\n<span title=\"[[keep]]\">text [[Link]]</span>\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\n<!-- keep [[keep]] -->\n<script>\nvar x = '[[keep]]';\n</script>\n<td>Founder of <a href=\"/bear\">bear</a></td>\n<span title=\"[[keep]]\">text <a href=\"/Link\">Link</a></span>\n"
+  }
+}

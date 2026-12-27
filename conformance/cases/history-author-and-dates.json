@@ -1,0 +1,15 @@
+{
+  "id": "history-author-and-dates",
+  "title": "The author is the creator of the oldest commit, while modified_date follows the latest",
+  "provenance": "spec",
+  "options": { "siteLanguage": null, "metaFile": false },
+  "input": {
+    "steps": [
+      { "author": "creator", "files": { "Foo.md": "Created.\n" } },
+      { "author": "editor", "files": { "Foo.md": "Edited.\n" } }
+    ]
+  },
+  "expected": {
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"creator\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-02T00:00:00Z\"\n---\n\nEdited.\n"
+  }
+}

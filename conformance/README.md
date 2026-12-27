@@ -1,0 +1,36 @@
+# Conformance cases
+
+Language-agnostic input/expected-output pairs that define correctness. Each case is a JSON data file in `cases/`; `test/conformance.test.ts` executes every case against the implementation. Another language's implementation can use the same files without reading TypeScript. There is no prose specification: the data and its mechanical checks are the contract.
+
+## Case format
+
+```json
+{
+  "id": "unique-kebab-id",
+  "title": "What the case pins",
+  "provenance": "spec",
+  "options": { "siteLanguage": null, "metaFile": false },
+  "input": {
+    "steps": [{ "files": { "Foo.md": "body [[Bar]]" } }]
+  },
+  "expected": {
+    "Foo.md": "---\n...\n---\n\nbody [Bar](/Bar)\n"
+  }
+}
+```
+
+- `provenance`: `spec` (stated invariant), `oracle` (pinned against gollum-lib), or `verified-github` (empirically verified behaviour).
+- `options`: `siteLanguage` (string or `null`) and `metaFile` (`true` when `META.md` is read). Both default to `null` / `false`, the module's opt-in defaults. No language detector is injected, so language comes only from META rows and `siteLanguage`.
+- `input.steps`: each step is a commit. `files` adds or overwrites named files; `delete` removes named files; `author` (default `fixture`) sets the commit's author. Step `i` commits at `2025-01-<i+1>T00:00:00Z`, so author and dates in front matter are deterministic.
+- `expected`: output path to exact exported content. Every expected path must exist with those bytes, and no other path may be emitted.
+
+## Mechanical checks
+
+`test/conformance.test.ts` validates each case and its run:
+
+1. The case data itself conforms to a strict Zod schema; `id` matches the file name and is unique.
+2. Every expected path is confined, and every expected `.md` front matter parses under `src/schema.ts`'s discriminated union.
+3. The emitted tree equals `expected` exactly (paths and bytes).
+4. Every emitted `.md` body is idempotent under the Markdown conversion.
+
+Expected values are written from the specification invariants, the pinned gollum-lib oracle, or behaviour verified on the real GitHub Wiki. They are never copied from the implementation's current output. If a case fails, decide which side is wrong and change that one; do not edit the expectation to match a passing run.

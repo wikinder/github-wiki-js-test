@@ -1,0 +1,21 @@
+{
+  "id": "language-prefix-routes",
+  "title": "Each original lives in its language directory and links to other originals at the root",
+  "provenance": "spec",
+  "options": { "siteLanguage": "en", "metaFile": true },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] |  |  |  | ja |  |  |\n| [[Bar]] |  |  |  | en |  |  |\n",
+          "Foo.md": "See [[Bar]].\n",
+          "Bar.md": "See [[Foo]].\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "ja/Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"ja\"\n---\n\nSee [Bar](/Bar).\n",
+    "en/Bar.md": "---\n\"type\": \"article\"\n\"title\": \"Bar\"\n\"slug\": \"Bar\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n---\n\nSee [Foo](/Foo).\n"
+  }
+}

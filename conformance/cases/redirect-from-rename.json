@@ -1,0 +1,16 @@
+{
+  "id": "redirect-from-rename",
+  "title": "Without a metadata file, a git rename emits a redirect row named for the old page",
+  "provenance": "oracle",
+  "options": { "siteLanguage": "en", "metaFile": false },
+  "input": {
+    "steps": [
+      { "files": { "Old.md": "Stable content.\n" } },
+      { "delete": ["Old.md"], "files": { "New.md": "Stable content.\n" } }
+    ]
+  },
+  "expected": {
+    "en/New.md": "---\n\"type\": \"article\"\n\"title\": \"New\"\n\"slug\": \"New\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-02T00:00:00Z\"\n\"language\": \"en\"\n---\n\nStable content.\n",
+    "en/Old.md": "---\n\"type\": \"redirect\"\n\"title\": \"Old\"\n\"slug\": \"Old\"\n\"target_slug\": \"New\"\n\"language\": \"en\"\n---\n\n"
+  }
+}

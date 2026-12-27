@@ -1,0 +1,19 @@
+{
+  "id": "meta-curated-author",
+  "title": "Curated author and dates in a META row are carried into the article's front matter",
+  "provenance": "spec",
+  "options": { "siteLanguage": "en", "metaFile": true },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] | curator | 2024-05-06T07:08:09Z | 2025-01-01T00:00:00Z | ja |  | unlisted |\n",
+          "Foo.md": "Hello.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "ja/Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"curator\"\n\"creation_date\": \"2024-05-06T07:08:09Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"ja\"\n\"label\": \"unlisted\"\n---\n\nHello.\n"
+  }
+}

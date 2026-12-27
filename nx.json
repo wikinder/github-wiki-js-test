@@ -17,6 +17,7 @@
     "moduleTs": [
       "{projectRoot}/src/**/*",
       "{projectRoot}/bin/**/*",
+      "{projectRoot}/conformance/**/*",
       "{projectRoot}/test/**/*.ts",
       "{projectRoot}/*.config.ts",
       "{projectRoot}/tsconfig.json",

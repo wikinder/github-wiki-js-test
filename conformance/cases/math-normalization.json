@@ -1,0 +1,18 @@
+{
+  "id": "math-normalization",
+  "title": "Code math and math blocks normalize to dollar forms; unpairable and non-GitHub math stay verbatim",
+  "provenance": "oracle",
+  "options": { "siteLanguage": null, "metaFile": false },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "Foo.md": "$`x^2`$\n\n```math\nx^2\n```\n\nInline $x$ math.\nDisplay $$x$$ math.\n\n$`a $ b`$\n\\$x\\$\nA \\(x\\) stays text.\n\n```ts\nconst x = $a$;\n```\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\n$x^2$\n\n$$x^2$$\n\nInline $x$ math.\nDisplay $$x$$ math.\n\n$`a $ b`$\n\\$x\\$\nA \\(x\\) stays text.\n\n```ts\nconst x = $a$;\n```\n"
+  }
+}
