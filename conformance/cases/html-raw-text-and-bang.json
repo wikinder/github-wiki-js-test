@@ -1,0 +1,18 @@
+{
+  "id": "html-raw-text-and-bang",
+  "title": "Raw-text elements stay verbatim and a bang before an HTML wikilink stays literal text",
+  "provenance": "oracle",
+  "options": { "siteLanguage": null, "metaFile": false },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "Foo.md": "<style>\n[[keep]]\n</style>\n<textarea>[[keep]]</textarea>\n<title>[[keep]]</title>\n<div>![[bear]]</div>\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\n<style>\n[[keep]]\n</style>\n<textarea>[[keep]]</textarea>\n<title>[[keep]]</title>\n<div>!<a href=\"/bear\">bear</a></div>\n"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "special-pages-and-meta",
+  "title": "The four special pages sit in the site language with their labels; META.md is not exported",
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[_Footer]] |  |  |  |  |  | unpublished |\n",
+          "Home.md": "Welcome.\n",
+          "_Header.md": "Header.\n",
+          "_Footer.md": "Footer.\n",
+          "_Sidebar.md": "Sidebar.\n",
+          "Foo.md": "Article.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "en/Home.md": "---\n\"type\": \"special\"\n\"title\": \"Home\"\n\"slug\": \"Home\"\n\"language\": \"en\"\n---\n\nWelcome.\n",
+    "en/_Header.md": "---\n\"type\": \"special\"\n\"title\": \"_Header\"\n\"slug\": \"_Header\"\n\"language\": \"en\"\n---\n\nHeader.\n",
+    "en/_Footer.md": "---\n\"type\": \"special\"\n\"title\": \"_Footer\"\n\"slug\": \"_Footer\"\n\"language\": \"en\"\n\"label\": \"unpublished\"\n---\n\nFooter.\n",
+    "en/_Sidebar.md": "---\n\"type\": \"special\"\n\"title\": \"_Sidebar\"\n\"slug\": \"_Sidebar\"\n\"language\": \"en\"\n---\n\nSidebar.\n",
+    "en/Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n---\n\nArticle.\n"
+  }
+}

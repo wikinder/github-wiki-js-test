@@ -1,0 +1,21 @@
+{
+  "id": "redirect-chain",
+  "title": "A chain of META redirects flattens onto its final target",
+  "provenance": "oracle",
+  "options": { "siteLanguage": "en", "metaFile": true },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Old]] |  |  |  |  | [[Middle]] |  |\n| [[Middle]] |  |  |  |  | [[New]] |  |\n",
+          "New.md": "Final.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "en/New.md": "---\n\"type\": \"article\"\n\"title\": \"New\"\n\"slug\": \"New\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n---\n\nFinal.\n",
+    "Old.md": "---\n\"type\": \"redirect\"\n\"title\": \"Old\"\n\"slug\": \"Old\"\n\"target_slug\": \"New\"\n\"language\": \"\"\n---\n\n",
+    "Middle.md": "---\n\"type\": \"redirect\"\n\"title\": \"Middle\"\n\"slug\": \"Middle\"\n\"target_slug\": \"New\"\n\"language\": \"\"\n---\n\n"
+  }
+}
