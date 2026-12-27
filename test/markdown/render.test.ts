@@ -156,8 +156,8 @@ test("math is normalized to the forms GitHub reads", () => {
   assert.equal(render("A \\(x\\) stays text."), "A \\(x\\) stays text.");
 });
 
-test("a destination is angle-bracketed only when it must be", () => {
-  // The one URL spelling is kept: brackets wrap, nothing is re-encoded.
-  assert.equal(render("[[label|https://example.com/a>b]]"), "[label](<https://example.com/a>b>)");
+test("a destination keeps its brackets through downstream parsing", () => {
+  // A literal ">" would close the angle form early and split the link.
+  assert.equal(render("[[label|https://example.com/a>b]]"), "[label](https://example.com/a\\>b)");
   assert.equal(render("[[my pic.png|cap]]"), "![cap](<my pic.png>)");
 });

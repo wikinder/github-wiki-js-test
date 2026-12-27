@@ -1,0 +1,18 @@
+{
+  "id": "destination-brackets",
+  "title": "An angle bracket in a URL survives downstream Markdown parsing",
+  "provenance": "oracle",
+  "options": { "siteLanguage": null, "metaFile": false },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "Foo.md": "[[label|https://example.com/a>b]]\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\n[label](https://example.com/a\\>b)\n"
+  }
+}

@@ -96,9 +96,16 @@ export function escapeMarkdownText(text: string): string {
 
 /** A URL as a Markdown destination, angle-bracketed only when it must be. */
 export function formatLinkDestination(url: string): string {
-  if (/[\s<>]/u.test(url)) {
-    return `<${url}>`;
+  // Angle brackets and whitespace cannot appear literally in a destination:
+  // escape the brackets so a downstream parser recovers the whole URL.
+  const escaped = url.replaceAll(/([<>])/gu, "\\$1");
+  if (/[\s]/u.test(url) || !hasBalancedParentheses(url)) {
+    return `<${escaped}>`;
   }
+  return escaped;
+}
+
+function hasBalancedParentheses(url: string): boolean {
   let depth = 0;
   for (const character of url) {
     if (character === "(") {
@@ -106,11 +113,11 @@ export function formatLinkDestination(url: string): string {
     } else if (character === ")") {
       depth -= 1;
       if (depth < 0) {
-        return `<${url}>`;
+        return false;
       }
     }
   }
-  return depth === 0 ? url : `<${url}>`;
+  return depth === 0;
 }
 
 /** A wikilink's pipe parts, stripped, trailing empties dropped. */

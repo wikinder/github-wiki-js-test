@@ -2,6 +2,9 @@
 // spelling, table cells and the detector's range.
 
 import assert from "node:assert/strict";
+import { unified } from "unified";
+import remarkParse from "remark-parse";
+import remarkGfm from "remark-gfm";
 import { test } from "vitest";
 import * as fc from "fast-check";
 import { getSlug, getTitle, isSafeSlug } from "../src/slugs.ts";
@@ -79,16 +82,18 @@ test("an escaped path segment decodes back to itself", () => {
   );
 });
 
-test("a link destination is angle-bracketed exactly when it must be", () => {
+test("a formatted link destination re-parses downstream to the same URL", () => {
+  const urlChars = fc.constantFrom(...Array.from("abc ()-_./:<>?&=#"));
   fc.assert(
-    fc.property(fc.string(), (url) => {
+    fc.property(fc.string({ unit: urlChars, maxLength: 20 }), (url) => {
       const destination = formatLinkDestination(url);
-      if (destination.startsWith("<")) {
-        assert.equal(destination, `<${url}>`);
-      } else {
-        assert.equal(destination, url);
-        assert.equal(/[\s<>]/u.test(url), false, destination);
-      }
+      const tree = unified().use(remarkParse).use(remarkGfm).parse(`[label](${destination})`);
+      const paragraph = tree.children[0] as {
+        children?: { type: string; url?: string }[];
+      };
+      assert.equal(paragraph.children?.length, 1, destination);
+      assert.equal(paragraph.children?.[0]?.type, "link", destination);
+      assert.equal(paragraph.children?.[0]?.url, url, destination);
     }),
   );
 });
