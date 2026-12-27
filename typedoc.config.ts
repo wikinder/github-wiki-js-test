@@ -36,6 +36,9 @@ export default {
   disableGit: true,
   cleanOutputDir: true,
   plugin: ["typedoc-plugin-markdown"],
+  // Prettier formats the Markdown, so table padding does not follow the
+  // generating terminal's width: every checkout produces identical pages.
+  formatWithPrettier: true,
   readme: "none",
   entryFileName: "index.md",
   hidePageHeader: true,

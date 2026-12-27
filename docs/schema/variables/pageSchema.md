@@ -3,32 +3,54 @@
 # Variable: pageSchema
 
 ```ts
-const pageSchema: ZodDiscriminatedUnion<[ZodObject<{
-  author: ZodString;
-  creation_date: ZodPipe<ZodUnion<readonly [ZodISODateTime, ZodDate]>, ZodTransform<string, string | Date>>;
-  label: ZodOptional<ZodString>;
-  language: ZodOptional<ZodString>;
-  listed: ZodOptional<ZodDefault<ZodBoolean>>;
-  modified_date: ZodPipe<ZodUnion<readonly [ZodISODateTime, ZodDate]>, ZodTransform<string, string | Date>>;
-  original_language: ZodOptional<ZodString>;
-  slug: ZodString;
-  title: ZodString;
-  translation: ZodOptional<ZodDefault<ZodBoolean>>;
-  type: ZodLiteral<"article">;
-}, $strict>, ZodObject<{
-  label: ZodOptional<ZodString>;
-  language: ZodString;
-  slug: ZodString;
-  target_slug: ZodString;
-  title: ZodString;
-  type: ZodLiteral<"redirect">;
-}, $strict>, ZodObject<{
-  label: ZodOptional<ZodString>;
-  language: ZodOptional<ZodString>;
-  slug: ZodString;
-  title: ZodString;
-  type: ZodLiteral<"special">;
-}, $strict>], "type">;
+const pageSchema: ZodDiscriminatedUnion<
+  [
+    ZodObject<
+      {
+        author: ZodString;
+        creation_date: ZodPipe<
+          ZodUnion<readonly [ZodISODateTime, ZodDate]>,
+          ZodTransform<string, string | Date>
+        >;
+        label: ZodOptional<ZodString>;
+        language: ZodOptional<ZodString>;
+        listed: ZodOptional<ZodDefault<ZodBoolean>>;
+        modified_date: ZodPipe<
+          ZodUnion<readonly [ZodISODateTime, ZodDate]>,
+          ZodTransform<string, string | Date>
+        >;
+        original_language: ZodOptional<ZodString>;
+        slug: ZodString;
+        title: ZodString;
+        translation: ZodOptional<ZodDefault<ZodBoolean>>;
+        type: ZodLiteral<"article">;
+      },
+      $strict
+    >,
+    ZodObject<
+      {
+        label: ZodOptional<ZodString>;
+        language: ZodString;
+        slug: ZodString;
+        target_slug: ZodString;
+        title: ZodString;
+        type: ZodLiteral<"redirect">;
+      },
+      $strict
+    >,
+    ZodObject<
+      {
+        label: ZodOptional<ZodString>;
+        language: ZodOptional<ZodString>;
+        slug: ZodString;
+        title: ZodString;
+        type: ZodLiteral<"special">;
+      },
+      $strict
+    >,
+  ],
+  "type"
+>;
 ```
 
 Defined in: [src/schema.ts:92](https://github.com/yuuki7/github-wiki-js-test/blob/main/src/schema.ts#L92)
