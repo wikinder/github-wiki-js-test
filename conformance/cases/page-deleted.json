@@ -1,0 +1,25 @@
+{
+  "id": "page-deleted",
+  "title": "A deleted page leaves no output and no redirect",
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "Foo.md": "Keep.\n",
+          "Bar.md": "Delete.\n"
+        }
+      },
+      {
+        "delete": ["Bar.md"]
+      }
+    ]
+  },
+  "expected": {
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\nKeep.\n"
+  }
+}

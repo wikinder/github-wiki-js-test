@@ -1,0 +1,35 @@
+{
+  "id": "rename-chain",
+  "title": "Two renames in a row redirect both former names to the final page",
+  "provenance": "oracle",
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": false
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "Old.md": "Stable.\n"
+        }
+      },
+      {
+        "delete": ["Old.md"],
+        "files": {
+          "Middle.md": "Stable.\n"
+        }
+      },
+      {
+        "delete": ["Middle.md"],
+        "files": {
+          "New.md": "Stable.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "en/New.md": "---\n\"type\": \"article\"\n\"title\": \"New\"\n\"slug\": \"New\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-03T00:00:00Z\"\n\"language\": \"en\"\n---\n\nStable.\n",
+    "en/Old.md": "---\n\"type\": \"redirect\"\n\"title\": \"Old\"\n\"slug\": \"Old\"\n\"target_slug\": \"New\"\n\"language\": \"en\"\n---\n\n",
+    "en/Middle.md": "---\n\"type\": \"redirect\"\n\"title\": \"Middle\"\n\"slug\": \"Middle\"\n\"target_slug\": \"New\"\n\"language\": \"en\"\n---\n\n"
+  }
+}

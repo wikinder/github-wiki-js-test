@@ -1,0 +1,27 @@
+{
+  "id": "asset-uppercase-extension",
+  "title": "An uppercase image extension copies as an asset and resolves case-insensitively",
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "Foo.md": "![[KUMA.PNG]]\n[[kuma.png|cap]]\n"
+        },
+        "assets": {
+          "KUMA.PNG": "iVBORw0KGgr//gAB"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\n![KUMA](KUMA.PNG)\n![cap](KUMA.PNG)\n"
+  },
+  "expectedAssets": {
+    "KUMA.PNG": "iVBORw0KGgr//gAB"
+  }
+}

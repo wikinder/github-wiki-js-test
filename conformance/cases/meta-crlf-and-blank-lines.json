@@ -1,0 +1,24 @@
+{
+  "id": "meta-crlf-and-blank-lines",
+  "title": "CRLF line endings and blank lines in META.md are tolerated",
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\r\n| --- | --- | --- | --- | --- | --- | --- |\r\n\r\n| [[Foo]] |  |  |  | en |  |  |\r\n| [[Bar]] |  |  |  | ja |  |  |\r\n",
+          "Foo.md": "Foo.\n",
+          "Bar.md": "Bar.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "en/Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n---\n\nFoo.\n",
+    "ja/Bar.md": "---\n\"type\": \"article\"\n\"title\": \"Bar\"\n\"slug\": \"Bar\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"ja\"\n---\n\nBar.\n"
+  }
+}
