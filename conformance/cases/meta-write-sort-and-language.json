@@ -1,0 +1,22 @@
+{
+  "id": "meta-write-sort-and-language",
+  "title": "Written META rows sort by target date, article first then slug, and omit a redirect's language when it matches its target's",
+  "provenance": "spec",
+  "options": { "siteLanguage": "en", "metaFile": true },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[New]] | a | 2025-01-01T00:00:00Z | 2025-01-01T00:00:00Z | ja |  |  |\n| [[Same]] |  |  |  |  | [[New]] |  |\n| [[Other]] |  |  |  | en | [[New]] |  |\n",
+          "New.md": "Final.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "ja/New.md": "---\n\"type\": \"article\"\n\"title\": \"New\"\n\"slug\": \"New\"\n\"author\": \"a\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"ja\"\n---\n\nFinal.\n",
+    "en/Other.md": "---\n\"type\": \"redirect\"\n\"title\": \"Other\"\n\"slug\": \"Other\"\n\"target_slug\": \"New\"\n\"language\": \"en\"\n---\n\n",
+    "ja/Same.md": "---\n\"type\": \"redirect\"\n\"title\": \"Same\"\n\"slug\": \"Same\"\n\"target_slug\": \"New\"\n\"language\": \"ja\"\n---\n\n"
+  },
+  "expectedMeta": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[New]] | a | 2025-01-01T00:00:00Z | 2025-01-01T00:00:00Z | ja | | |\n| [[Other]] | | | | en | [[New]] | |\n| [[Same]] | | | | | [[New]] | |\n"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "meta-cell-escaping",
+  "title": "Escaped pipes and backslashes in META cells round-trip through front matter and write-back",
+  "provenance": "spec",
+  "options": { "siteLanguage": "en", "metaFile": true },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] | O-\\|Chan | 2024-01-01T00:00:00Z |  | en |  | my \\| label |\n",
+          "Foo.md": "Hello.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "en/Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"O-|Chan\"\n\"creation_date\": \"2024-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n\"label\": \"my | label\"\n---\n\nHello.\n"
+  },
+  "expectedMeta": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] | O-\\|Chan | 2024-01-01T00:00:00Z | 2025-01-01T00:00:00Z | en | | my \\| label |\n"
+}

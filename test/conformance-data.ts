@@ -37,6 +37,7 @@ export const caseSchema = z
     }),
     expected: z.record(z.string(), z.string()),
     expectedAssets: z.record(z.string(), z.string()).default({}),
+    expectedMeta: z.string().nullable().default(null),
   })
   .strict();
 

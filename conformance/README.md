@@ -16,7 +16,8 @@ Language-agnostic input/expected-output pairs that define correctness. Each case
   "expected": {
     "Foo.md": "---\n...\n---\n\nbody [Bar](/Bar)\n"
   },
-  "expectedAssets": {}
+  "expectedAssets": {},
+  "expectedMeta": null
 }
 ```
 
@@ -24,6 +25,7 @@ Language-agnostic input/expected-output pairs that define correctness. Each case
 - `options`: `siteLanguage` (string or `null`), `metaFile` (`true` when `META.md` is read), `ignoreMeta` (`true` to disregard the committed metadata file), and `prevHeadStep` (the 1-based step whose commit id is passed as `prevHead` for incremental synchronisation). All default to `null` / `false`, the module's opt-in defaults. No language detector is injected, so language comes only from META rows and `siteLanguage`.
 - `input.steps`: each step is a commit. `files` adds or overwrites named text files; `assets` adds or overwrites base64-encoded binary files; `delete` removes named files; `author` (default `fixture`) sets the commit's author. Step `i` commits at `2025-01-<i+1>T00:00:00Z`, so author and dates in front matter are deterministic.
 - `expected`: output path to exact exported text. `expectedAssets`: output path to exact exported bytes as base64. Every expected path must exist with those bytes, and no other path may be emitted.
+- `expectedMeta`: the exact `META.md` content after `writeMeta()`, or `null` when write-back is not checked. Requires `metaFile: true`.
 
 ## Mechanical checks
 
@@ -33,5 +35,6 @@ Language-agnostic input/expected-output pairs that define correctness. Each case
 2. Every expected path is confined, and every expected `.md` front matter parses under `src/schema.ts`'s discriminated union.
 3. The emitted tree equals `expected` and `expectedAssets` exactly (paths and bytes), and repeated exports agree.
 4. Every emitted `.md` front matter parses under the same schema, and its body is idempotent under the Markdown conversion.
+5. When `expectedMeta` is set, the rewritten `META.md` matches it byte for byte.
 
 Expected values are written from the specification invariants, the pinned gollum-lib oracle, or behaviour verified on the real GitHub Wiki. They are never copied from the implementation's current output. If a case fails, decide which side is wrong and change that one; do not edit the expectation to match a passing run.

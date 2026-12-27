@@ -31,6 +31,15 @@ async function runCase(entry: (typeof cases)[number]): Promise<Record<string, st
       [...wiki.toMarkdown()],
       `${entry.id}: export is not deterministic`,
     );
+    if (entry.expectedMeta !== null) {
+      assert.equal(entry.options.metaFile, true, `${entry.id}: expectedMeta requires metaFile`);
+      wiki.writeMeta();
+      assert.equal(
+        fs.readFileSync(path.join(dir, "META.md"), "utf8"),
+        entry.expectedMeta,
+        `${entry.id}: written META.md differs`,
+      );
+    }
     const actual: Record<string, string> = {};
     for (const [key, content] of outputs) {
       if (typeof content === "string") {
