@@ -1,0 +1,23 @@
+{
+  "id": "wikilink-in-table",
+  "title": "In a GFM table cell, a wikilink's pipe splits label and target before table parsing reads the row",
+  "provenance": "oracle",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "Target.md": "Target page.\n",
+          "Foo.md": "| Name | Link |\n| ---- | ---- |\n| A    | [[Display\\\\|Target]] |\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "Target.md": "---\n\"type\": \"article\"\n\"title\": \"Target\"\n\"slug\": \"Target\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\nTarget page.\n",
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\n| Name | Link |\n| ---- | ---- |\n| A    | [Display\\\\\\\\](/Target) |\n"
+  }
+}
