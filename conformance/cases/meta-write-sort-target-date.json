@@ -1,0 +1,26 @@
+{
+  "id": "meta-write-sort-target-date",
+  "title": "Written META order follows the redirect target's date, not a date stated on the redirect row",
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[New]] | a | 2025-01-01T00:00:00Z | 2025-01-01T00:00:00Z | ja |  |  |\n| [[Mid]] | b | 2023-01-01T00:00:00Z | 2023-01-01T00:00:00Z | en |  |  |\n| [[Alias]] |  | 2020-01-01T00:00:00Z |  | ja | [[New]] |  |\n",
+          "New.md": "New.\n",
+          "Mid.md": "Mid.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "ja/New.md": "---\n\"type\": \"article\"\n\"title\": \"New\"\n\"slug\": \"New\"\n\"author\": \"a\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"ja\"\n---\n\nNew.\n",
+    "en/Mid.md": "---\n\"type\": \"article\"\n\"title\": \"Mid\"\n\"slug\": \"Mid\"\n\"author\": \"b\"\n\"creation_date\": \"2023-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n---\n\nMid.\n",
+    "ja/Alias.md": "---\n\"type\": \"redirect\"\n\"title\": \"Alias\"\n\"slug\": \"Alias\"\n\"target_slug\": \"New\"\n\"language\": \"ja\"\n---\n\n"
+  },
+  "expectedMeta": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[New]] | a | 2025-01-01T00:00:00Z | 2025-01-01T00:00:00Z | ja | | |\n| [[Alias]] | | 2020-01-01T00:00:00Z | | | [[New]] | |\n| [[Mid]] | b | 2023-01-01T00:00:00Z | 2025-01-01T00:00:00Z | en | | |\n"
+}

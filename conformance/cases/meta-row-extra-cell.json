@@ -1,0 +1,21 @@
+{
+  "id": "meta-row-extra-cell",
+  "title": "A META row with an extra cell refuses the export",
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] | a | b | c | en |  |  | extra |\n",
+          "Foo.md": "Hello.\n"
+        }
+      }
+    ]
+  },
+  "expected": {},
+  "expectedError": "meta-row-malformed"
+}
