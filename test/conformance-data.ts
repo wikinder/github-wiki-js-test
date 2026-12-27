@@ -21,7 +21,7 @@ export const caseSchema = z
       siteLanguage: z.string().nullable(),
       metaFile: z.boolean(),
       ignoreMeta: z.boolean().default(false),
-      prevHeadStep: z.number().int().nonnegative().nullable().default(null),
+      prevHeadStep: z.number().int().positive().nullable().default(null),
     }),
     input: z.object({
       steps: z
@@ -34,10 +34,21 @@ export const caseSchema = z
           }),
         )
         .min(1),
+      uncommittedFiles: z.record(z.string(), z.string()).default({}),
     }),
     expected: z.record(z.string(), z.string()),
     expectedAssets: z.record(z.string(), z.string()).default({}),
     expectedMeta: z.string().nullable().default(null),
+    expectedError: z
+      .enum([
+        "meta-duplicate-row",
+        "meta-row-malformed",
+        "redirect-cycle",
+        "redirect-missing-target",
+        "uncommitted-page",
+      ])
+      .nullable()
+      .default(null),
   })
   .strict();
 
@@ -65,9 +76,14 @@ export function loadCases(): ConformanceCase[] {
     ids.add(parsed.id);
     if (parsed.options.prevHeadStep !== null) {
       assert.ok(
-        parsed.options.prevHeadStep < parsed.input.steps.length,
+        parsed.options.prevHeadStep <= parsed.input.steps.length,
         `${parsed.id}: prevHeadStep is out of range`,
       );
+    }
+    if (parsed.expectedError !== null) {
+      assert.deepEqual(parsed.expected, {}, `${parsed.id}: an error case emits no outputs`);
+      assert.deepEqual(parsed.expectedAssets, {}, `${parsed.id}: an error case emits no assets`);
+      assert.equal(parsed.expectedMeta, null, `${parsed.id}: an error case writes no META`);
     }
     for (const [outputPath, content] of [
       ...Object.entries(parsed.expected),

@@ -1,0 +1,20 @@
+{
+  "id": "redirect-cycle",
+  "title": "A redirect cycle refuses the export",
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[A]] |  |  |  | en | [[B]] |  |\n| [[B]] |  |  |  | en | [[A]] |  |\n"
+        }
+      }
+    ]
+  },
+  "expected": {},
+  "expectedError": "redirect-cycle"
+}

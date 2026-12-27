@@ -1,0 +1,21 @@
+{
+  "id": "meta-duplicate-row",
+  "title": "Duplicate META slugs refuse the export",
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] | a | 2024-01-01T00:00:00Z | 2024-01-01T00:00:00Z | en |  |  |\n| [[Foo]] | a | 2024-01-01T00:00:00Z | 2024-01-01T00:00:00Z | en |  |  |\n",
+          "Foo.md": "Hello.\n"
+        }
+      }
+    ]
+  },
+  "expected": {},
+  "expectedError": "meta-duplicate-row"
+}

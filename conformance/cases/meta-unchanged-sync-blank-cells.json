@@ -1,0 +1,29 @@
+{
+  "id": "meta-unchanged-sync-blank-cells",
+  "title": "With no page changed since the previous build, blank META history fields are still filled from git",
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true,
+    "prevHeadStep": 2
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] |  |  |  | en |  |  |\n",
+          "Foo.md": "First.\n"
+        }
+      },
+      {
+        "files": {
+          "Bar.md": "Second.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "en/Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n---\n\nFirst.\n",
+    "en/Bar.md": "---\n\"type\": \"article\"\n\"title\": \"Bar\"\n\"slug\": \"Bar\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-02T00:00:00Z\"\n\"modified_date\": \"2025-01-02T00:00:00Z\"\n\"language\": \"en\"\n---\n\nSecond.\n"
+  }
+}

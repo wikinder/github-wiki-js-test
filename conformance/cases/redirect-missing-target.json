@@ -1,0 +1,21 @@
+{
+  "id": "redirect-missing-target",
+  "title": "A redirect to a missing row refuses the export",
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Alias]] |  |  |  | en | [[Nowhere]] |  |\n",
+          "Foo.md": "Hello.\n"
+        }
+      }
+    ]
+  },
+  "expected": {},
+  "expectedError": "redirect-missing-target"
+}

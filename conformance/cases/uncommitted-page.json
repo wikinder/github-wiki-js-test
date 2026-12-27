@@ -1,0 +1,23 @@
+{
+  "id": "uncommitted-page",
+  "title": "An uncommitted page refuses the export because its author cannot be stated",
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "Foo.md": "Committed.\n"
+        }
+      }
+    ],
+    "uncommittedFiles": {
+      "Bar.md": "Draft.\n"
+    }
+  },
+  "expected": {},
+  "expectedError": "uncommitted-page"
+}
