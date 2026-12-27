@@ -33,7 +33,6 @@ The site that renders the wiki is a separate project (`wikinder-site-test`); thi
 - `Gemfile.lock` — Locked Ruby dependency versions
 - `LICENSE` — License file
 - `README.md` — This file
-- `TODO.md` — TODO list
 - `knip.json` — Unused-code check settings
 - `nx.json` — Nx workspace settings
 - `oxlint.json` — Linter settings
