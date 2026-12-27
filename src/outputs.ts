@@ -14,7 +14,7 @@ import { renderFrontMatter } from "./front-matter.ts";
  * @param row - The redirect row.
  * @returns The YAML block, the opening `---` included.
  */
-export function renderRedirectFrontMatter(row: WikiMetaRow): string {
+function renderRedirectFrontMatter(row: WikiMetaRow): string {
   // Empty stays no language; an unusable value becomes "und".
   const language = toLanguageDirectory(row.language) ?? "";
   return renderFrontMatter({

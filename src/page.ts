@@ -13,7 +13,6 @@ import {
   getPageFrontMatter,
   renderPage,
 } from "./front-matter.ts";
-import { renderRedirectFrontMatter } from "./outputs.ts";
 
 /** What a page reads from the wiki it belongs to. */
 export interface WikiPageHost extends WikiFrontMatterHost, WikiBodyHost {
@@ -63,12 +62,6 @@ export class WikiPage {
    * @returns The page as the site reads documents.
    */
   toYamlMarkdown(): string {
-    const row = this.#host.getMetaRow(this.slug);
-
-    // An old name: the redirect page the export writes for it, no body.
-    if (row && row.redirectTo !== null) {
-      return `${renderRedirectFrontMatter(row)}---\n\n`;
-    }
     return `${getPageFrontMatter(this.#host, this.name, this.slug, this.language)}---\n\n${this.toMarkdown()}`;
   }
 }
