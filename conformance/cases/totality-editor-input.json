@@ -1,0 +1,19 @@
+{
+  "id": "totality-editor-input",
+  "title": "Unsafe language names become und, opaque labels survive, and malformed wikilinks stay literal",
+  "provenance": "spec",
+  "options": { "siteLanguage": "en", "metaFile": true },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] |  |  |  | ../evil |  | weird \\| value |\n",
+          "Foo.md": "[[a[b]] stays literal.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "und/Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"und\"\n\"label\": \"weird | value\"\n---\n\n[[a[b]] stays literal.\n"
+  }
+}

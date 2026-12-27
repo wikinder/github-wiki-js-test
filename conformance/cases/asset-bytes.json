@@ -1,0 +1,23 @@
+{
+  "id": "asset-bytes",
+  "title": "An image with invalid UTF-8 bytes is copied verbatim into the emitted language directory",
+  "provenance": "spec",
+  "options": { "siteLanguage": "en", "metaFile": true },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] |  |  |  | en |  |  |\n",
+          "Foo.md": "![[kuma.png]]\n[[kuma.png|caption]]\n"
+        },
+        "assets": { "kuma.png": "iVBORw0KGgr//gAB" }
+      }
+    ]
+  },
+  "expected": {
+    "en/Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n---\n\n![kuma](kuma.png)\n![caption](kuma.png)\n"
+  },
+  "expectedAssets": {
+    "en/kuma.png": "iVBORw0KGgr//gAB"
+  }
+}

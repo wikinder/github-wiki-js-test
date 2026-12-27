@@ -29,6 +29,7 @@ const caseSchema = z
         .array(
           z.object({
             files: z.record(z.string(), z.string()).default({}),
+            assets: z.record(z.string(), z.string()).default({}),
             delete: z.array(z.string()).default([]),
             author: z.string().min(1).default("fixture"),
           }),
@@ -36,6 +37,7 @@ const caseSchema = z
         .min(1),
     }),
     expected: z.record(z.string(), z.string()),
+    expectedAssets: z.record(z.string(), z.string()).default({}),
   })
   .strict();
 
@@ -61,7 +63,10 @@ function loadCases(): ConformanceCase[] {
     assert.equal(parsed.id, path.basename(name, ".json"), `${name}: id must match the file name`);
     assert.ok(!ids.has(parsed.id), `duplicate conformance case: ${parsed.id}`);
     ids.add(parsed.id);
-    for (const [outputPath, content] of Object.entries(parsed.expected)) {
+    for (const [outputPath, content] of [
+      ...Object.entries(parsed.expected),
+      ...Object.entries(parsed.expectedAssets),
+    ]) {
       assert.ok(!outputPath.startsWith("/") && !outputPath.includes(".."), outputPath);
       if (outputPath.endsWith(".md")) {
         const { data } = parseFrontMatter(content);
@@ -98,6 +103,11 @@ function buildWikiInput(entry: ConformanceCase, dir: string): void {
       fs.mkdirSync(path.dirname(target), { recursive: true });
       fs.writeFileSync(target, content);
     }
+    for (const [name, base64] of Object.entries(step.assets)) {
+      const target = path.join(dir, name);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, Buffer.from(base64, "base64"));
+    }
     git(["add", "-A"], date, step.author);
     git(["commit", "-qm", `step ${index + 1}`], date, step.author);
   });
@@ -111,14 +121,23 @@ async function runCase(entry: ConformanceCase): Promise<Record<string, string>> 
       metaFile: entry.options.metaFile ? path.join(dir, "META.md") : null,
       siteLanguage: entry.options.siteLanguage,
     });
+    const outputs = wiki.toMarkdown();
+    assert.deepEqual(
+      [...outputs],
+      [...wiki.toMarkdown()],
+      `${entry.id}: export is not deterministic`,
+    );
     const actual: Record<string, string> = {};
-    for (const [key, content] of wiki.toMarkdown()) {
-      assert.ok(typeof content === "string", `${entry.id}: unexpected binary output ${key}`);
-      actual[key] = content;
-      if (key.endsWith(".md")) {
-        const { data, body } = parseFrontMatter(content);
-        parsePageData(data, `${entry.id}:${key}`);
-        assert.equal(render(body), body, `${entry.id}: ${key} body is not idempotent`);
+    for (const [key, content] of outputs) {
+      if (typeof content === "string") {
+        actual[key] = content;
+        if (key.endsWith(".md")) {
+          const { data, body } = parseFrontMatter(content);
+          parsePageData(data, `${entry.id}:${key}`);
+          assert.equal(render(body), body, `${entry.id}: ${key} body is not idempotent`);
+        }
+      } else {
+        actual[key] = Buffer.from(content).toString("base64");
       }
     }
     return actual;
@@ -132,6 +151,10 @@ const cases = loadCases();
 for (const entry of cases) {
   test(`conformance: ${entry.id} (${entry.provenance})`, async () => {
     const actual = await runCase(entry);
-    assert.deepEqual(actual, entry.expected, `${entry.id}: ${entry.title}`);
+    assert.deepEqual(
+      actual,
+      { ...entry.expected, ...entry.expectedAssets },
+      `${entry.id}: ${entry.title}`,
+    );
   });
 }

@@ -1,0 +1,20 @@
+{
+  "id": "name-folding",
+  "title": "Page names match leniently by NFC, folded spaces and case; missing targets are slugified",
+  "provenance": "oracle",
+  "options": { "siteLanguage": null, "metaFile": false },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "My-Page.md": "Target.\n",
+          "Foo.md": "See [[my page]], [[MY-PAGE#part]], [[Missing Page]] and [[Foo.md#anchor]].\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "My-Page.md": "---\n\"type\": \"article\"\n\"title\": \"My Page\"\n\"slug\": \"My-Page\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\nTarget.\n",
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\nSee [my page](/My-Page), [MY-PAGE#part](/My-Page#part), [Missing Page](/Missing-Page) and [Foo.md#anchor](/Foo#anchor).\n"
+  }
+}
