@@ -1,0 +1,22 @@
+{
+  "id": "non-ascii-author",
+  "title": "A non-ASCII git author name reaches the front matter unharmed",
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
+  "input": {
+    "steps": [
+      {
+        "author": "雨",
+        "files": {
+          "Foo.md": "Hello.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"雨\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\nHello.\n"
+  }
+}
