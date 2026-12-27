@@ -5,7 +5,8 @@
       "project": ["src/**/*.ts", "bin/**/*.ts", "test/**/*.ts", "lint/**/*.ts", "*.config.ts"],
       "stryker": {
         "config": ["stryker.config.ts"]
-      }
+      },
+      "ignoreDependencies": ["prettier"]
     }
   },
   "ignoreBinaries": ["diff"]
