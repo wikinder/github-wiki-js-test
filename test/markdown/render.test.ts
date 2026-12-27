@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
+import { parseFragment } from "parse5";
 import { buildLinkIndex, render } from "../../src/markdown/index.ts";
 
 test("a wikilink outside raw HTML becomes a Markdown link", () => {
@@ -63,9 +64,19 @@ test("an element opened in one block and closed in a later one is rewritten", ()
   assert.equal(output.match(/<\/details>/gu)?.length, 1);
 });
 
-test("gap markers never leak, whatever the blocks hold", () => {
+test("joined blocks leave no comment nodes behind, whatever they hold", () => {
   const output = render('<div>\n<span title="abc\n\ntext\n\n<p>hi [[Link]]</p>\n');
-  assert.ok(!output.includes("wikinder-gap"));
+  const comments: string[] = [];
+  const visit = (node: { nodeName: string; value?: string; childNodes?: unknown[] }): void => {
+    if (node.nodeName === "#comment") {
+      comments.push(node.value ?? "");
+    }
+    for (const child of node.childNodes ?? []) {
+      visit(child as { nodeName: string; childNodes?: unknown[] });
+    }
+  };
+  visit(parseFragment(output));
+  assert.deepEqual(comments, [], output);
   assert.match(output, /<a href="\/Link">Link<\/a>/u);
 });
 

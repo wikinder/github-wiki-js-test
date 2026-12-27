@@ -6,8 +6,6 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "vitest";
 import { parsePageData } from "../src/schema.ts";
-import { getLanguageRoutes } from "../src/routes.ts";
-import type { WikiMetaRow } from "../src/meta/row.ts";
 import {
   buildOutputs,
   commitAll,
@@ -107,35 +105,5 @@ test("the site language is opaque; only its directory form falls back to und", a
   } finally {
     console.warn = original;
     removeScratch(scratchDir);
-  }
-});
-
-test("redirect routes compare normalized languages, empty stays at the root", () => {
-  const row = (values: Partial<WikiMetaRow> & { slug: string }): WikiMetaRow => ({
-    title: values.slug,
-    author: "",
-    creationDate: "",
-    modifiedDate: "",
-    language: "",
-    redirectTo: "Foo",
-    label: "",
-    ...values,
-  });
-  const meta = new Map<string, WikiMetaRow>([
-    ["Bad", row({ slug: "Bad", language: "../evil-route" })],
-    ["None", row({ slug: "None", language: "" })],
-    ["Ja", row({ slug: "Ja", language: "ja" })],
-  ]);
-  const original = console.warn;
-  console.warn = () => {};
-  try {
-    // The row's unusable language normalizes to und, so reading in und
-    // is reading in its own language.
-    assert.equal(getLanguageRoutes(meta, "und").get("Bad"), "");
-    // No language is the root, from any reading language.
-    assert.equal(getLanguageRoutes(meta, "en").get("None"), "");
-    assert.equal(getLanguageRoutes(meta, "ja").get("Ja"), "");
-  } finally {
-    console.warn = original;
   }
 });

@@ -1,0 +1,22 @@
+{
+  "id": "redirect-link-routing",
+  "title": "A link to an old name is routed by the redirect row's normalized language: own language at the root, another language prefixed",
+  "provenance": "spec",
+  "options": { "siteLanguage": "en", "metaFile": true },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] |  |  |  | ja |  |  |\n| [[Bad]] |  |  |  | ../evil-route | [[Foo]] |  |\n| [[None]] |  |  |  |  | [[Foo]] |  |\n| [[Ja]] |  |  |  | ja | [[Foo]] |  |\n",
+          "Foo.md": "See [[Bad]], [[None]] and [[Ja]].\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "ja/Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"ja\"\n---\n\nSee [Bad](/ja/Bad), [None](/None) and [Ja](/Ja).\n",
+    "und/Bad.md": "---\n\"type\": \"redirect\"\n\"title\": \"Bad\"\n\"slug\": \"Bad\"\n\"target_slug\": \"Foo\"\n\"language\": \"und\"\n---\n\n",
+    "ja/None.md": "---\n\"type\": \"redirect\"\n\"title\": \"None\"\n\"slug\": \"None\"\n\"target_slug\": \"Foo\"\n\"language\": \"ja\"\n---\n\n",
+    "ja/Ja.md": "---\n\"type\": \"redirect\"\n\"title\": \"Ja\"\n\"slug\": \"Ja\"\n\"target_slug\": \"Foo\"\n\"language\": \"ja\"\n---\n\n"
+  }
+}

@@ -1,9 +1,17 @@
 // Canonical HTML meaning for the gollum differential checks: renderer
 // decoration is dropped, hrefs and math are normalized to what they mean.
 
+import fs from "node:fs";
+import path from "node:path";
 import { parseFragment } from "parse5";
 
-const languagePrefix = /^\/(?:ar|de|en|ja|zh|zh-hant)(?=\/|$)/u;
+// The site's declared languages, read from the same file the CLI reads:
+// a hardcoded list would silently miss a language the site added.
+const site = JSON.parse(
+  fs.readFileSync(path.join(import.meta.dirname, "..", "..", "data", "site.json"), "utf8"),
+) as { languages: string[] };
+
+const languagePrefix = new RegExp(`^/(?:${site.languages.join("|")})(?=/|$)`, "u");
 
 const normalizeHref = (href: string): string => {
   const decoded = decodeURI(href);
