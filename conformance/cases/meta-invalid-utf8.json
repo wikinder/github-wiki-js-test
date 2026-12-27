@@ -1,0 +1,24 @@
+{
+  "id": "meta-invalid-utf8",
+  "title": "Invalid UTF-8 in META.md becomes U+FFFD rather than failing the export",
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "Foo.md": "Hello.\n"
+        },
+        "assets": {
+          "META.md": "fCB0aXRsZSB8IGF1dGhvciB8IGNyZWF0aW9uX2RhdGUgfCBtb2RpZmllZF9kYXRlIHwgbGFuZ3VhZ2UgfCByZWRpcmVjdF90byB8IGxhYmVsIHwKfCAtLS0gfCAtLS0gfCAtLS0gfCAtLS0gfCAtLS0gfCAtLS0gfCAtLS0gfAp8IFtbRm9vXV0gfCAgfCAgfCAgfCBlbiB8ICB8IGJhZP8gfAo="
+        }
+      }
+    ]
+  },
+  "expected": {
+    "en/Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n\"label\": \"bad�\"\n---\n\nHello.\n"
+  }
+}

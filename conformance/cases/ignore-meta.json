@@ -1,0 +1,20 @@
+{
+  "id": "ignore-meta",
+  "title": "With ignoreMeta, META.md is exported as an ordinary article and its labels have no effect",
+  "provenance": "spec",
+  "options": { "siteLanguage": "en", "metaFile": true, "ignoreMeta": true },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] | curator | 2024-01-01T00:00:00Z | 2024-01-01T00:00:00Z | ja |  | unlisted |\n",
+          "Foo.md": "Hello.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "en/Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n---\n\nHello.\n",
+    "en/META.md": "---\n\"type\": \"article\"\n\"title\": \"META\"\n\"slug\": \"META\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n\"language\": \"en\"\n---\n\n| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [Foo](/Foo) | curator | 2024-01-01T00:00:00Z | 2024-01-01T00:00:00Z | ja |  | unlisted |\n"
+  }
+}

@@ -23,6 +23,7 @@ const caseSchema = z
     options: z.object({
       siteLanguage: z.string().nullable(),
       metaFile: z.boolean(),
+      ignoreMeta: z.boolean().default(false),
       prevHeadStep: z.number().int().nonnegative().nullable().default(null),
     }),
     input: z.object({
@@ -131,6 +132,7 @@ async function runCase(entry: ConformanceCase): Promise<Record<string, string>> 
       entry.options.prevHeadStep === null ? null : (heads[entry.options.prevHeadStep] ?? null);
     const wiki = await Wiki.open(dir, {
       metaFile: entry.options.metaFile ? path.join(dir, "META.md") : null,
+      ignoreMeta: entry.options.ignoreMeta,
       siteLanguage: entry.options.siteLanguage,
       prevHead,
     });

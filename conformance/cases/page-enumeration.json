@@ -1,0 +1,22 @@
+{
+  "id": "page-enumeration",
+  "title": "Only safe root Markdown files become articles; dotfiles and subdirectories are excluded",
+  "provenance": "spec",
+  "options": { "siteLanguage": null, "metaFile": false },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "Foo.md": "Article.\n",
+          "README.md": "Readme as an article.\n",
+          ".hidden.md": "Hidden.\n",
+          "sub/Nested.md": "Nested.\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\nArticle.\n",
+    "README.md": "---\n\"type\": \"article\"\n\"title\": \"README\"\n\"slug\": \"README\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\nReadme as an article.\n"
+  }
+}
