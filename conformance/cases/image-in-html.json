@@ -1,0 +1,21 @@
+{
+  "id": "image-in-html",
+  "title": "An image reference inside an HTML block becomes an HTML img, with the caption as alt",
+  "provenance": "oracle",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
+  "input": {
+    "steps": [
+      {
+        "files": {
+          "Foo.md": "<td>![[kuma.png]]</td>\n<div>[[kuma.png|caption here]]</div>\n"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\n<td><img src=\"kuma.png\" alt=\"kuma\"></td>\n<div><img src=\"kuma.png\" alt=\"caption here\"></div>\n"
+  }
+}
