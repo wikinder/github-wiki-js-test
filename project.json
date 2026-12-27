@@ -60,7 +60,7 @@
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "oxlint -c oxlint.json lib bin test lint *.config.ts .pnpmfile.mjs"
+        "command": "oxlint -c oxlint.json src bin test lint *.config.ts .pnpmfile.mjs"
       }
     },
     "format": {

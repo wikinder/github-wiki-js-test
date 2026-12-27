@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { getSlug, getTitle, isSafeSlug } from "../src/slugs.ts";
 import { toLanguageDirectory } from "../src/language.ts";
 import { escapeUrlPath, formatLinkDestination } from "../src/markdown/names.ts";
