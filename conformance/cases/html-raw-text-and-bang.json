@@ -1,8 +1,11 @@
 {
   "id": "html-raw-text-and-bang",
   "title": "Raw-text elements stay verbatim and a bang before an HTML wikilink stays literal text",
-  "provenance": "oracle",
-  "options": { "siteLanguage": null, "metaFile": false },
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
   "input": {
     "steps": [
       {

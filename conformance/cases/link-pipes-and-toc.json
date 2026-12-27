@@ -1,8 +1,11 @@
 {
   "id": "link-pipes-and-toc",
   "title": "Pipe order, extra segments, trailing empty pipe, TOC literals and a literal bang",
-  "provenance": "oracle",
-  "options": { "siteLanguage": null, "metaFile": false },
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
   "input": {
     "steps": [
       {

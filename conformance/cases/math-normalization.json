@@ -1,8 +1,11 @@
 {
   "id": "math-normalization",
   "title": "Code math and math blocks normalize to dollar forms; unpairable and non-GitHub math stay verbatim",
-  "provenance": "oracle",
-  "options": { "siteLanguage": null, "metaFile": false },
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
   "input": {
     "steps": [
       {

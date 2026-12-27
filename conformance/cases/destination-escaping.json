@@ -2,7 +2,10 @@
   "id": "destination-escaping",
   "title": "Link destinations are angle-bracketed only when needed, and a bracketed body stays literal",
   "provenance": "spec",
-  "options": { "siteLanguage": null, "metaFile": false },
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
   "input": {
     "steps": [
       {

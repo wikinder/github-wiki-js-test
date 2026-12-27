@@ -2,7 +2,10 @@
   "id": "meta-curated-author",
   "title": "Curated author and dates in a META row are carried into the article's front matter",
   "provenance": "spec",
-  "options": { "siteLanguage": "en", "metaFile": true },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
   "input": {
     "steps": [
       {

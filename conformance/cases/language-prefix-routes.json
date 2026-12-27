@@ -2,7 +2,10 @@
   "id": "language-prefix-routes",
   "title": "Each original lives in its language directory and links to other originals at the root",
   "provenance": "spec",
-  "options": { "siteLanguage": "en", "metaFile": true },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
   "input": {
     "steps": [
       {

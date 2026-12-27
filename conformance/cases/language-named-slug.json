@@ -2,7 +2,10 @@
   "id": "language-named-slug",
   "title": "An article whose slug names a language lives under its own language prefix, not at the home URL",
   "provenance": "spec",
-  "options": { "siteLanguage": "en", "metaFile": true },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
   "input": {
     "steps": [
       {

@@ -1,8 +1,11 @@
 {
   "id": "math-continuation",
   "title": "Multi-line math blocks keep their continuation prefix in list items and quotes",
-  "provenance": "oracle",
-  "options": { "siteLanguage": null, "metaFile": false },
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
   "input": {
     "steps": [
       {

@@ -2,7 +2,11 @@
   "id": "meta-incremental-blank-cells",
   "title": "Incremental sync fills blank author and creation_date from history on an unchanged page",
   "provenance": "spec",
-  "options": { "siteLanguage": "en", "metaFile": true, "prevHeadStep": 1 },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true,
+    "prevHeadStep": 1
+  },
   "input": {
     "steps": [
       {
@@ -11,7 +15,11 @@
           "Foo.md": "First.\n"
         }
       },
-      { "files": { "Bar.md": "Second.\n" } }
+      {
+        "files": {
+          "Bar.md": "Second.\n"
+        }
+      }
     ]
   },
   "expected": {

@@ -2,7 +2,11 @@
   "id": "ignore-meta",
   "title": "With ignoreMeta, META.md is exported as an ordinary article and its labels have no effect",
   "provenance": "spec",
-  "options": { "siteLanguage": "en", "metaFile": true, "ignoreMeta": true },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true,
+    "ignoreMeta": true
+  },
   "input": {
     "steps": [
       {

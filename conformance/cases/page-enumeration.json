@@ -2,7 +2,10 @@
   "id": "page-enumeration",
   "title": "Only safe root Markdown files become articles; dotfiles and subdirectories are excluded",
   "provenance": "spec",
-  "options": { "siteLanguage": null, "metaFile": false },
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
   "input": {
     "steps": [
       {

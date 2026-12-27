@@ -1,8 +1,11 @@
 {
   "id": "name-folding",
   "title": "Page names match leniently by NFC, folded spaces and case; missing targets are slugified",
-  "provenance": "oracle",
-  "options": { "siteLanguage": null, "metaFile": false },
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
   "input": {
     "steps": [
       {

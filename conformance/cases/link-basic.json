@@ -2,11 +2,21 @@
   "id": "link-basic",
   "title": "A wikilink becomes a GFM link with a slugified destination and git-derived front matter",
   "provenance": "oracle",
-  "options": { "siteLanguage": null, "metaFile": false },
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
   "input": {
-    "steps": [{ "files": { "Foo.md": "Body [[Bear-arithmetic]] end.\n" } }]
+    "steps": [
+      {
+        "files": {
+          "Foo.md": "Body [[Bear-arithmetic]] end.\n"
+        }
+      }
+    ]
   },
   "expected": {
     "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\nBody [Bear-arithmetic](/Bear-arithmetic) end.\n"
-  }
+  },
+  "gollumOracle": true
 }

@@ -2,7 +2,10 @@
   "id": "redirect-chain",
   "title": "A chain of META redirects flattens onto its final target",
   "provenance": "oracle",
-  "options": { "siteLanguage": "en", "metaFile": true },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
   "input": {
     "steps": [
       {

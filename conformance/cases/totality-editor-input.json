@@ -2,7 +2,10 @@
   "id": "totality-editor-input",
   "title": "Unsafe language names become und, opaque labels survive, and malformed wikilinks stay literal",
   "provenance": "spec",
-  "options": { "siteLanguage": "en", "metaFile": true },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
   "input": {
     "steps": [
       {

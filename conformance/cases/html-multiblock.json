@@ -2,7 +2,10 @@
   "id": "html-multiblock",
   "title": "An HTML element spanning several Markdown blocks is parsed as one stream",
   "provenance": "oracle",
-  "options": { "siteLanguage": null, "metaFile": false },
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
   "input": {
     "steps": [
       {
@@ -14,5 +17,6 @@
   },
   "expected": {
     "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\n<details>\n<summary>About <a href=\"/bear\">bear</a></summary>\n\nBody [Bear](/Bear) text\n\n</details>\n"
-  }
+  },
+  "gollumOracle": true
 }

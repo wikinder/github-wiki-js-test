@@ -1,8 +1,11 @@
 {
   "id": "html-text-nodes",
   "title": "Raw HTML rewrites wikilinks in text nodes only, never in comments, scripts or attributes",
-  "provenance": "oracle",
-  "options": { "siteLanguage": null, "metaFile": false },
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
   "input": {
     "steps": [
       {

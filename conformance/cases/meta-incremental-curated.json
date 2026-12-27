@@ -2,7 +2,11 @@
   "id": "meta-incremental-curated",
   "title": "Incremental sync keeps curated fields on an unchanged page and derives a new page's row",
   "provenance": "spec",
-  "options": { "siteLanguage": "en", "metaFile": true, "prevHeadStep": 1 },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true,
+    "prevHeadStep": 1
+  },
   "input": {
     "steps": [
       {
@@ -11,7 +15,11 @@
           "Foo.md": "First.\n"
         }
       },
-      { "files": { "Bar.md": "Second.\n" } }
+      {
+        "files": {
+          "Bar.md": "Second.\n"
+        }
+      }
     ]
   },
   "expected": {

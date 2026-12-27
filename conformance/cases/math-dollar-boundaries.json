@@ -1,8 +1,11 @@
 {
   "id": "math-dollar-boundaries",
   "title": "Entity and escaped dollars are not code-math delimiters, while an escaped backslash leaves one; adjacent entity lines form one math span per gollum",
-  "provenance": "oracle",
-  "options": { "siteLanguage": null, "metaFile": false },
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
   "input": {
     "steps": [
       {

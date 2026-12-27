@@ -2,7 +2,10 @@
   "id": "legacy-meta-aliases",
   "title": "A legacy six-column Title/Aliases table becomes a current article and redirect rows",
   "provenance": "spec",
-  "options": { "siteLanguage": "en", "metaFile": true },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
   "input": {
     "steps": [
       {

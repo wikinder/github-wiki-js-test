@@ -2,7 +2,10 @@
   "id": "asset-multi-language",
   "title": "One image asset is copied verbatim into every emitted language directory",
   "provenance": "spec",
-  "options": { "siteLanguage": "en", "metaFile": true },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
   "input": {
     "steps": [
       {
@@ -11,7 +14,9 @@
           "Foo.md": "![[kuma.png]]\n",
           "Bar.md": "![[kuma.png]]\n"
         },
-        "assets": { "kuma.png": "iVBORw0KGgr//gAB" }
+        "assets": {
+          "kuma.png": "iVBORw0KGgr//gAB"
+        }
       }
     ]
   },

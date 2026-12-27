@@ -2,7 +2,10 @@
   "id": "redirect-from-meta",
   "title": "A META redirect row emits a redirect page with its target slug and no language",
   "provenance": "oracle",
-  "options": { "siteLanguage": "en", "metaFile": true },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
   "input": {
     "steps": [
       {

@@ -2,7 +2,10 @@
   "id": "redirect-collision",
   "title": "Redirect rows that collide with a special page or use an unsafe slug are dropped",
   "provenance": "oracle",
-  "options": { "siteLanguage": "en", "metaFile": true },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
   "input": {
     "steps": [
       {

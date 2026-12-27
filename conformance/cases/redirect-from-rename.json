@@ -2,11 +2,23 @@
   "id": "redirect-from-rename",
   "title": "Without a metadata file, a git rename emits a redirect row named for the old page",
   "provenance": "oracle",
-  "options": { "siteLanguage": "en", "metaFile": false },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": false
+  },
   "input": {
     "steps": [
-      { "files": { "Old.md": "Stable content.\n" } },
-      { "delete": ["Old.md"], "files": { "New.md": "Stable content.\n" } }
+      {
+        "files": {
+          "Old.md": "Stable content.\n"
+        }
+      },
+      {
+        "delete": ["Old.md"],
+        "files": {
+          "New.md": "Stable content.\n"
+        }
+      }
     ]
   },
   "expected": {

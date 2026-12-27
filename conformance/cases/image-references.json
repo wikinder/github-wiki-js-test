@@ -1,18 +1,27 @@
 {
   "id": "image-references",
   "title": "Image extensions reverse the pipe order, default alt is the basename, spaces need angle brackets",
-  "provenance": "oracle",
-  "options": { "siteLanguage": null, "metaFile": false },
+  "provenance": "spec",
+  "options": {
+    "siteLanguage": null,
+    "metaFile": false
+  },
   "input": {
     "steps": [
       {
         "files": {
           "Foo.md": "![[kuma.png]]\n[[kuma.png|caption]]\n[[kuma.png|cap|extra]]\n[[my pic.png|cap]]\n"
+        },
+        "assets": {
+          "kuma.png": "iVBORw0KGgr//gAB"
         }
       }
     ]
   },
   "expected": {
     "Foo.md": "---\n\"type\": \"article\"\n\"title\": \"Foo\"\n\"slug\": \"Foo\"\n\"author\": \"fixture\"\n\"creation_date\": \"2025-01-01T00:00:00Z\"\n\"modified_date\": \"2025-01-01T00:00:00Z\"\n---\n\n![kuma](kuma.png)\n![caption](kuma.png)\n![cap](kuma.png)\n![cap](<my pic.png>)\n"
+  },
+  "expectedAssets": {
+    "kuma.png": "iVBORw0KGgr//gAB"
   }
 }

@@ -2,7 +2,10 @@
   "id": "asset-bytes",
   "title": "An image with invalid UTF-8 bytes is copied verbatim into the emitted language directory",
   "provenance": "spec",
-  "options": { "siteLanguage": "en", "metaFile": true },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
   "input": {
     "steps": [
       {
@@ -10,7 +13,9 @@
           "META.md": "| title | author | creation_date | modified_date | language | redirect_to | label |\n| --- | --- | --- | --- | --- | --- | --- |\n| [[Foo]] |  |  |  | en |  |  |\n",
           "Foo.md": "![[kuma.png]]\n[[kuma.png|caption]]\n"
         },
-        "assets": { "kuma.png": "iVBORw0KGgr//gAB" }
+        "assets": {
+          "kuma.png": "iVBORw0KGgr//gAB"
+        }
       }
     ]
   },

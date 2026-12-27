@@ -2,7 +2,10 @@
   "id": "meta-language-label",
   "title": "A META row sets the page language and carries an opaque label into front matter",
   "provenance": "spec",
-  "options": { "siteLanguage": "en", "metaFile": true },
+  "options": {
+    "siteLanguage": "en",
+    "metaFile": true
+  },
   "input": {
     "steps": [
       {
